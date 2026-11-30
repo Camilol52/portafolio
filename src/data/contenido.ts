@@ -19,10 +19,10 @@ export type Proyecto = {
 // Datos que no cambian con el idioma
 export const PERFIL = {
   nombre: "Camilo Riaño",
-  email: "", // ← pon aquí el correo de contacto que quieras mostrar
+  email: "Camilo52w@gmail.com", // ← pon aquí el correo de contacto que quieras mostrar
   linkedin:
     "https://www.linkedin.com/in/camilo-alejandro-ria%C3%B1o-fonseca-6994b0208/",
-  github: "", // ← cuando crees la cuenta de GitHub
+  github: "https://github.com/Camilol52",
   cv: "/cv.pdf", // ← el PDF va en la carpeta public/
 };
 
