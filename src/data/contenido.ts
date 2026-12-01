@@ -30,9 +30,11 @@ export const CONTENIDO = {
   es: {
     nav: { proyectos: "Proyectos", sobreMi: "Sobre mí", habilidades: "Habilidades", contacto: "Contacto" },
     hero: {
-      rol: "AI Engineer · Generative AI & Multimedia",
+      saludo: "Hola, soy",
+      cargo: "AI Engineer",
+      especialidad: "Generative AI & Multimedia",
       frase:
-        "Construyo aplicaciones con IA generativa —agentes, RAG y modelos de lenguaje— y flujos de imagen, video y audio impulsados por IA.",
+        "Construyo aplicaciones con IA generativa, como agentes, RAG y modelos de lenguaje, y flujos de imagen, video y audio impulsados por IA.",
       ctaProyectos: "Ver proyectos",
       ctaCv: "Descargar CV",
     },
@@ -47,7 +49,7 @@ export const CONTENIDO = {
       titulo: "Sobre mí",
       texto: [
         "Soy Ingeniero Multimedia de la Universidad de San Buenaventura. Durante años creé contenido, piezas gráficas y audiovisuales para marcas.",
-        "Hoy uno esa base —imagen, video, audio y producto visual— con la ingeniería de IA: construyo sistemas que entienden, generan y automatizan contenido.",
+        "Hoy uno esa base de imagen, video, audio y producto visual con la ingeniería de IA. Construyo sistemas que entienden, generan y automatizan contenido.",
       ],
     },
     habilidades: {
@@ -62,6 +64,7 @@ export const CONTENIDO = {
       titulo: "Formación",
       items: [{ titulo: "Ingeniería Multimedia", lugar: "Universidad de San Buenaventura", fecha: "" }],
     },
+    sonido: { activar: "Activar sonido", desactivar: "Silenciar" },
     contacto: {
       titulo: "Hablemos",
       texto: "Busco mi primer rol como AI Engineer. Si tienes un proyecto o una vacante, escríbeme.",
@@ -70,9 +73,11 @@ export const CONTENIDO = {
   en: {
     nav: { proyectos: "Projects", sobreMi: "About", habilidades: "Skills", contacto: "Contact" },
     hero: {
-      rol: "AI Engineer · Generative AI & Multimedia",
+      saludo: "Hi, I'm",
+      cargo: "AI Engineer",
+      especialidad: "Generative AI & Multimedia",
       frase:
-        "I build generative AI applications —agents, RAG and language models— and AI-powered image, video and audio pipelines.",
+        "I build generative AI applications, like agents, RAG and language models, plus AI-powered image, video and audio pipelines.",
       ctaProyectos: "View projects",
       ctaCv: "Download CV",
     },
@@ -87,7 +92,7 @@ export const CONTENIDO = {
       titulo: "About",
       texto: [
         "I'm a Multimedia Engineer from Universidad de San Buenaventura. For years I created content, graphics and video for brands.",
-        "Today I combine that foundation —image, video, audio and visual product— with AI engineering: I build systems that understand, generate and automate content.",
+        "Today I combine that foundation in image, video, audio and visual product with AI engineering. I build systems that understand, generate and automate content.",
       ],
     },
     habilidades: {
@@ -102,6 +107,7 @@ export const CONTENIDO = {
       titulo: "Education",
       items: [{ titulo: "Multimedia Engineering", lugar: "Universidad de San Buenaventura", fecha: "" }],
     },
+    sonido: { activar: "Turn sound on", desactivar: "Mute" },
     contacto: {
       titulo: "Let's talk",
       texto: "I'm looking for my first AI Engineer role. If you have a project or an opening, reach out.",

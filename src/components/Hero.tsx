@@ -1,33 +1,143 @@
+"use client";
+// ─────────────────────────────────────────────────────────────
+// INICIO. Dos tipos de animación:
+//  1) ENTRADA (al cargar, sin hacer scroll): la foto aparece desenfocada
+//     y se enfoca, el nombre sube letra por letra, luego el cargo.
+//  2) SALIDA (atada al scroll): al bajar, el texto y la foto suben a
+//     distinta velocidad (efecto parallax) y se desvanecen.
+// ─────────────────────────────────────────────────────────────
+import { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "motion/react";
 import { PERFIL, type Textos } from "@/data/contenido";
 import FondoTornasol from "./FondoTornasol";
+import Boton from "./Boton";
 
-// Primera pantalla: el ÚNICO momento "wow" del sitio (fondo tornasol).
-// Desde la siguiente sección todo es minimalista.
-export default function Hero({ t }: { t: Textos }) {
+const SUAVE = [0.22, 1, 0.36, 1] as const; // curva "salida suave" (como expo out)
+
+function aparecer(retraso: number) {
+  return {
+    initial: { opacity: 0, y: 30, filter: "blur(12px)" },
+    animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+    transition: { duration: 1.1, delay: retraso, ease: SUAVE },
+  };
+}
+
+function Foto() {
+  // Se comprueba en el navegador si existe public/foto.jpg antes de mostrarla
+  const [estado, setEstado] = useState<"cargando" | "ok" | "falla">("cargando");
+  useEffect(() => {
+    const img = new Image();
+    img.onload = () => setEstado("ok");
+    img.onerror = () => setEstado("falla");
+    img.src = "/foto.jpg";
+  }, []);
   return (
-    <section id="inicio" className="relative isolate flex min-h-svh items-center overflow-hidden bg-black text-white">
-      <FondoTornasol />
-      {/* Velo oscuro a la izquierda para que el texto se lea */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-transparent" />
-      {/* Degradado inferior: funde el tornasol con el fondo del resto del sitio */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background" />
-      <div className="relative mx-auto w-full max-w-5xl px-6 pt-16">
-        <p className="mb-6 text-sm uppercase tracking-[0.25em] text-white/70">{t.hero.rol}</p>
-        <h1 className="text-6xl font-semibold tracking-tight sm:text-8xl">{PERFIL.nombre}</h1>
-        <p className="mt-8 max-w-2xl text-lg leading-relaxed text-white/80 sm:text-xl">{t.hero.frase}</p>
-        <div className="mt-12 flex flex-wrap gap-4">
-          <a href="#proyectos" className="rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition hover:opacity-80">
-            {t.hero.ctaProyectos}
-          </a>
-          <a
-            href={PERFIL.cv}
-            download
-            className="rounded-full border border-white/40 px-6 py-3 text-sm font-medium backdrop-blur-sm transition hover:border-white"
-          >
-            {t.hero.ctaCv}
-          </a>
+    <div className="vidrio relative aspect-[4/5] w-full overflow-hidden rounded-[var(--radio-tarjeta)] p-2">
+      {estado !== "ok" ? (
+        // Marcador mientras no exista public/foto.jpg
+        <div className="flex h-full w-full items-center justify-center rounded-[20px] bg-white/5">
+          <span className="font-serif text-7xl italic text-white/60">CR</span>
         </div>
+      ) : (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src="/foto.jpg"
+          alt={PERFIL.nombre}
+          className="h-full w-full rounded-[20px] object-cover"
+        />
+      )}
+    </div>
+  );
+}
+
+export default function Hero({ t }: { t: Textos }) {
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const textoY = useTransform(scrollYProgress, [0, 1], [0, -160]);
+  const fotoY = useTransform(scrollYProgress, [0, 1], [0, -60]);
+  const fotoEscala = useTransform(scrollYProgress, [0, 1], [1, 0.9]);
+  const opacidad = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
+
+  const letras = PERFIL.nombre.split("");
+
+  return (
+    <section ref={ref} id="inicio" className="relative isolate flex min-h-svh items-center overflow-hidden bg-black text-white">
+      <FondoTornasol />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent" />
+
+      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-6 pb-20 pt-32 md:grid-cols-[1.35fr_0.65fr]">
+        <motion.div style={{ y: textoY, opacity: opacidad }}>
+          <motion.p {...aparecer(0.5)} className="mb-3 text-lg text-white/70">
+            {t.hero.saludo}
+          </motion.p>
+
+          {/* Nombre: cada letra sube desde abajo de una "ventana" invisible */}
+          <h1 className="flex flex-wrap overflow-hidden text-4xl font-semibold tracking-tight sm:text-6xl" aria-label={PERFIL.nombre}>
+            {letras.map((l, i) => (
+              <motion.span
+                key={i}
+                aria-hidden
+                initial={{ y: "110%" }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.9, delay: 0.6 + i * 0.035, ease: SUAVE }}
+                className="inline-block whitespace-pre"
+              >
+                {l}
+              </motion.span>
+            ))}
+          </h1>
+
+          {/* El cargo es lo más grande de la pantalla */}
+          <motion.p
+            {...aparecer(1.05)}
+            className="texto-tornasol mt-4 pb-2 font-serif text-7xl italic leading-[0.95] tracking-tight sm:text-8xl lg:text-[9.5rem]"
+          >
+            {t.hero.cargo}
+          </motion.p>
+          <motion.p {...aparecer(1.25)} className="mt-2 text-2xl font-medium tracking-tight text-white/90 sm:text-3xl">
+            {t.hero.especialidad}
+          </motion.p>
+
+          <motion.p {...aparecer(1.45)} className="mt-8 max-w-xl text-lg leading-relaxed text-white/70">
+            {t.hero.frase}
+          </motion.p>
+
+          <motion.div {...aparecer(1.65)} className="mt-10 flex flex-wrap gap-3">
+            <Boton href="#proyectos" variante="blanco">
+              {t.hero.ctaProyectos}
+            </Boton>
+            <Boton href={PERFIL.cv} variante="vidrio" descargar>
+              {t.hero.ctaCv}
+            </Boton>
+          </motion.div>
+        </motion.div>
+
+        <motion.div
+          style={{ y: fotoY, scale: fotoEscala, opacity: opacidad }}
+          className="mx-auto w-full max-w-[19rem] md:max-w-none"
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.85, filter: "blur(20px)", rotate: -3 }}
+            animate={{ opacity: 1, scale: 1, filter: "blur(0px)", rotate: 0 }}
+            transition={{ duration: 1.4, delay: 0.2, ease: SUAVE }}
+          >
+            <Foto />
+          </motion.div>
+        </motion.div>
       </div>
+
+      {/* Indicador para bajar */}
+      <motion.div
+        {...aparecer(2.2)}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-xs uppercase tracking-[0.3em] text-white/50"
+      >
+        <motion.span animate={{ y: [0, 6, 0] }} transition={{ duration: 2, repeat: Infinity }} className="block">
+          Scroll ↓
+        </motion.span>
+      </motion.div>
+
+      {/* Transición suave del negro al blanco del resto del sitio */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-white" />
     </section>
   );
 }

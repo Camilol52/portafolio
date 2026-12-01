@@ -27,7 +27,8 @@ export default async function Pagina({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <Nav t={t} idioma={idioma} />
-      <main>
+      {/* overflow-x-clip: lo que entra desde los lados no ensancha la página en celular */}
+      <main className="overflow-x-clip">
         <Hero t={t} />
         <Proyectos t={t} />
         <SobreMi t={t} />

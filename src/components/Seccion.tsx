@@ -1,5 +1,7 @@
+import Revelar from "./Revelar";
+
 // Contenedor común de cada sección: mismo ancho, márgenes y título.
-// Si mañana quieres cambiar el espaciado de TODO el sitio, se cambia solo aquí.
+// El título entra a escena con su sonido de deslizamiento.
 export default function Seccion({
   id,
   titulo,
@@ -10,11 +12,11 @@ export default function Seccion({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="mx-auto w-full max-w-5xl scroll-mt-24 px-6 py-24">
+    <section id={id} className="mx-auto w-full max-w-6xl scroll-mt-28 px-6 py-28 sm:py-36">
       {titulo && (
-        <h2 className="mb-10 text-sm font-medium uppercase tracking-[0.2em] text-muted">
-          {titulo}
-        </h2>
+        <Revelar sonar>
+          <h2 className="mb-14 font-serif text-5xl italic tracking-tight sm:text-7xl">{titulo}</h2>
+        </Revelar>
       )}
       {children}
     </section>

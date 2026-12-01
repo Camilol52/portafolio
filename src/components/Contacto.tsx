@@ -1,4 +1,6 @@
 import Seccion from "./Seccion";
+import Revelar from "./Revelar";
+import Boton from "./Boton";
 import { PERFIL, type Textos } from "@/data/contenido";
 
 // Solo se muestran los enlaces que tengan valor en PERFIL.
@@ -11,16 +13,22 @@ export default function Contacto({ t }: { t: Textos }) {
 
   return (
     <Seccion id="contacto">
-      <h2 className="text-4xl font-semibold tracking-tight sm:text-6xl">{t.contacto.titulo}</h2>
-      <p className="mt-6 max-w-xl text-lg text-muted">{t.contacto.texto}</p>
-      <div className="mt-10 flex flex-wrap gap-6">
-        {enlaces.map((e) => (
-          <a key={e.nombre} href={e.url} target="_blank" rel="noreferrer" className="text-accent hover:underline">
-            {e.nombre} ↗
-          </a>
-        ))}
-      </div>
-      <p className="mt-24 text-xs text-muted">© 2026 {PERFIL.nombre}</p>
+      <Revelar sonar>
+        <h2 className="font-serif text-7xl italic tracking-tight sm:text-[9rem] sm:leading-none">{t.contacto.titulo}</h2>
+      </Revelar>
+      <Revelar retraso={0.15}>
+        <p className="mt-8 max-w-xl text-xl text-muted">{t.contacto.texto}</p>
+      </Revelar>
+      <Revelar retraso={0.3}>
+        <div className="mt-12 flex flex-wrap gap-3">
+          {enlaces.map((e, i) => (
+            <Boton key={e.nombre} href={e.url} variante={i === 0 ? "solido" : "claro"} externo>
+              {e.nombre} ↗
+            </Boton>
+          ))}
+        </div>
+      </Revelar>
+      <p className="mt-32 text-xs text-muted">© 2026 {PERFIL.nombre}</p>
     </Seccion>
   );
 }
