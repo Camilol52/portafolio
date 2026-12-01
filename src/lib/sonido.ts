@@ -10,37 +10,68 @@
 // ─────────────────────────────────────────────────────────────
 
 let ctx: AudioContext | null = null;
-let activo = true;
+let activo = true; // preferencia de la persona (se guarda)
+let desbloqueado = false; // el navegador ya permite sonar (hubo clic o tecla)
+let desbloqueadoEn = 0; // momento en que se desbloqueó (para no apagar con el mismo clic)
 const ultimo: Record<string, number> = {};
 const oyentes = new Set<(a: boolean) => void>();
 
 const CLAVE = "portafolio-sonido";
+
+function avisar() {
+  oyentes.forEach((f) => f(sonidoActivo()));
+}
+
+// Crea/reanuda el audio. Solo funciona dentro de un clic o tecla (regla del navegador).
+function despertar() {
+  if (!ctx) {
+    ctx = new AudioContext();
+    ctx.onstatechange = () => {
+      const antes = desbloqueado;
+      desbloqueado = ctx!.state === "running";
+      if (desbloqueado && !antes) desbloqueadoEn = performance.now();
+      avisar();
+    };
+  }
+  if (ctx.state !== "running") ctx.resume().catch(() => {});
+  else if (!desbloqueado) {
+    desbloqueado = true;
+    desbloqueadoEn = performance.now();
+    avisar();
+  }
+}
 
 export function iniciarSonido() {
   if (typeof window === "undefined") return;
   try {
     activo = localStorage.getItem(CLAVE) !== "off";
   } catch {}
-  const despertar = () => {
-    if (!ctx) ctx = new AudioContext();
-    if (ctx.state === "suspended") ctx.resume();
-  };
-  window.addEventListener("pointerdown", despertar, { once: false, passive: true });
-  window.addEventListener("keydown", despertar, { once: false });
-  window.addEventListener("wheel", despertar, { once: true, passive: true });
+  // La rueda del mouse NO cuenta como gesto para el navegador: solo clic, toque o tecla.
+  window.addEventListener("pointerdown", despertar, { passive: true });
+  window.addEventListener("keydown", despertar);
 }
 
+/** Lo que muestra el ícono: suena de verdad (preferencia activa Y audio desbloqueado). */
 export function sonidoActivo() {
-  return activo;
+  return activo && desbloqueado;
 }
 
 export function alternarSonido() {
-  activo = !activo;
+  // Si aún no suena (bloqueado por el navegador), el clic en el parlante lo ACTIVA, no lo apaga.
+  // El mismo clic sobre el parlante desbloquea el audio un instante antes de llegar aquí:
+  // si se desbloqueó hace < 600 ms, este clic cuenta como "activar".
+  const recienDesbloqueado = performance.now() - desbloqueadoEn < 600;
+  if (!sonidoActivo() || recienDesbloqueado) {
+    activo = true;
+    despertar();
+    setTimeout(clic, 120);
+  } else {
+    activo = false;
+  }
   try {
     localStorage.setItem(CLAVE, activo ? "on" : "off");
   } catch {}
-  oyentes.forEach((f) => f(activo));
-  if (activo) clic();
+  avisar();
 }
 
 export function alCambiar(f: (a: boolean) => void) {
@@ -79,14 +110,14 @@ function tono(frec: number, dur: number, vol: number, tipo: OscillatorType = "si
 /** Pasar el mouse por un botón: un "tic" de cristal muy suave */
 export function hover() {
   if (!puede("hover", 90)) return;
-  tono(1900, 0.05, 0.012);
+  tono(1700, 0.06, 0.035);
 }
 
 /** Presionar un botón: campanita de cristal (dos parciales que se apagan lento) */
 export function clic() {
   if (!puede("clic", 120)) return;
-  tono(1046, 0.35, 0.028); // do agudo
-  tono(1568, 0.25, 0.012); // quinta encima, más bajita: le da brillo "caro"
+  tono(1046, 0.35, 0.06); // do agudo
+  tono(1568, 0.25, 0.028); // quinta encima, más bajita: le da brillo "caro"
 }
 
 /**
@@ -115,15 +146,16 @@ export function deslizar() {
   const filtro = c.createBiquadFilter();
   filtro.type = "lowpass";
   filtro.Q.value = 0.6;
-  filtro.frequency.setValueAtTime(180, t);
-  filtro.frequency.exponentialRampToValueAtTime(900, t + 0.45);
-  filtro.frequency.exponentialRampToValueAtTime(250, t + dur);
+  // Rango 350–1800 Hz: suave, pero audible en parlantes de portátil y celular
+  filtro.frequency.setValueAtTime(350, t);
+  filtro.frequency.exponentialRampToValueAtTime(1800, t + 0.45);
+  filtro.frequency.exponentialRampToValueAtTime(500, t + dur);
   const paneo = c.createStereoPanner();
   paneo.pan.setValueAtTime(-0.6, t);
   paneo.pan.linearRampToValueAtTime(0.6, t + dur);
   const g = c.createGain();
   g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(0.05, t + 0.35);
+  g.gain.exponentialRampToValueAtTime(0.14, t + 0.35);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   ruido.connect(filtro).connect(paneo).connect(g).connect(c.destination);
   ruido.start(t);
@@ -132,10 +164,10 @@ export function deslizar() {
   const osc = c.createOscillator();
   const g2 = c.createGain();
   osc.type = "sine";
-  osc.frequency.setValueAtTime(110, t);
-  osc.frequency.exponentialRampToValueAtTime(98, t + dur);
+  osc.frequency.setValueAtTime(220, t); // una octava más arriba: se escucha en portátiles
+  osc.frequency.exponentialRampToValueAtTime(196, t + dur);
   g2.gain.setValueAtTime(0.0001, t);
-  g2.gain.exponentialRampToValueAtTime(0.018, t + 0.4);
+  g2.gain.exponentialRampToValueAtTime(0.03, t + 0.4);
   g2.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   osc.connect(g2).connect(c.destination);
   osc.start(t);

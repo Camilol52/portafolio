@@ -13,7 +13,8 @@ export default function Nav({ t, idioma }: { t: Textos; idioma: Idioma }) {
   const [sobreInicio, setSobreInicio] = useState(true);
   // useSyncExternalStore: la forma de React de "escuchar" un dato que vive
   // fuera de React (aquí, si el sonido está activo en lib/sonido.ts)
-  const sonido = useSyncExternalStore(alCambiar, sonidoActivo, () => true);
+  // false en el servidor: al cargar, el navegador todavía no deja sonar
+  const sonido = useSyncExternalStore(alCambiar, sonidoActivo, () => false);
 
   useEffect(() => {
     const revisar = () => setSobreInicio(window.scrollY < window.innerHeight - 80);
@@ -60,7 +61,8 @@ export default function Nav({ t, idioma }: { t: Textos; idioma: Idioma }) {
             onClick={alternarSonido}
             aria-label={sonido ? t.sonido.desactivar : t.sonido.activar}
             title={sonido ? t.sonido.desactivar : t.sonido.activar}
-            className={pastilla}
+            // mientras no suene, el parlante "respira" suavemente para invitar a activarlo
+            className={`${pastilla} ${sonido ? "" : "animate-pulse"}`}
           >
             {/* Ícono de parlante: con ondas si está activo, tachado si no */}
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
