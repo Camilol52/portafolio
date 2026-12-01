@@ -99,11 +99,11 @@ export default function Hero({ t }: { t: Textos }) {
           {/* El cargo es lo más grande de la pantalla */}
           <motion.p
             {...aparecer(1.05)}
-            className="texto-tornasol mt-5 pb-2 font-display text-[2.9rem] font-extrabold uppercase leading-[0.9] tracking-[-0.045em] sm:text-7xl lg:text-[6.6rem]"
+            className="texto-tornasol mt-5 whitespace-nowrap pb-2 font-display text-[clamp(1.6rem,10.4vw,5.5rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.045em] md:text-[clamp(2rem,7.2vw,5.5rem)]"
           >
             {t.hero.cargo}
           </motion.p>
-          <motion.p {...aparecer(1.25)} className="mt-2 text-2xl font-medium tracking-tight text-white/90 sm:text-3xl">
+          <motion.p {...aparecer(1.25)} className="mt-3 text-[clamp(1.1rem,5.5vw,2.75rem)] font-semibold leading-tight tracking-tight text-white md:text-[clamp(1.1rem,3.6vw,2.75rem)]">
             {t.hero.especialidad}
           </motion.p>
 
