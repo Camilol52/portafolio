@@ -1,0 +1,6 @@
+# Archivos binarios: Git nunca debe convertir sus saltos de línea
+*.pdf binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
