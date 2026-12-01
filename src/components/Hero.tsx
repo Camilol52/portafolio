@@ -8,7 +8,7 @@
 // ─────────────────────────────────────────────────────────────
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
-import { PERFIL, type Textos } from "@/data/contenido";
+import { PERFIL, type Idioma, type Textos } from "@/data/contenido";
 import FondoTornasol from "./FondoTornasol";
 import Boton from "./Boton";
 
@@ -50,7 +50,7 @@ function Foto({ className = "" }: { className?: string }) {
   );
 }
 
-export default function Hero({ t }: { t: Textos }) {
+export default function Hero({ t, idioma }: { t: Textos; idioma: Idioma }) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const textoY = useTransform(scrollYProgress, [0, 1], [0, -160]);
@@ -114,8 +114,12 @@ export default function Hero({ t }: { t: Textos }) {
             <Boton href="#proyectos" variante="blanco">
               {t.hero.ctaProyectos}
             </Boton>
-            <Boton href={PERFIL.cv} variante="vidrio" descargar>
+            {/* CV en el idioma de la página + el otro idioma */}
+            <Boton href={idioma === "es" ? PERFIL.cvEs : PERFIL.cvEn} variante="vidrio" descargar>
               {t.hero.ctaCv}
+            </Boton>
+            <Boton href={idioma === "es" ? PERFIL.cvEn : PERFIL.cvEs} variante="vidrio" descargar>
+              {t.hero.ctaCvOtro}
             </Boton>
           </motion.div>
         </motion.div>

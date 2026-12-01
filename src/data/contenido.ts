@@ -23,7 +23,9 @@ export const PERFIL = {
   email: "Camilo52w@gmail.com", // ← pon aquí el correo de contacto que quieras mostrar
   linkedin: "https://www.linkedin.com/in/camilo-rf",
   github: "https://github.com/Camilol52",
-  cv: "/cv.pdf", // ← el PDF va en la carpeta public/
+  // Hojas de vida (PDF en public/cv/). Se regeneran con Cerebro/herramientas/cv.
+  cvEs: "/cv/Camilo-Riano-AI-Engineer-CV-ES.pdf",
+  cvEn: "/cv/Camilo-Riano-AI-Engineer-CV-EN.pdf",
 };
 
 export const CONTENIDO = {
@@ -37,6 +39,7 @@ export const CONTENIDO = {
         "Construyo soluciones con IA que automatizan procesos y ahorran tiempo: agentes, RAG y aplicaciones con modelos de lenguaje, de la idea a producción.",
       ctaProyectos: "Ver proyectos",
       ctaCv: "Descargar CV",
+      ctaCvOtro: "CV en inglés",
     },
     proyectos: {
       titulo: "Proyectos",
@@ -123,6 +126,7 @@ export const CONTENIDO = {
         "I build AI solutions that automate processes and save time: agents, RAG and language model applications, from idea to production.",
       ctaProyectos: "View projects",
       ctaCv: "Download CV",
+      ctaCvOtro: "CV in Spanish",
     },
     proyectos: {
       titulo: "Projects",
