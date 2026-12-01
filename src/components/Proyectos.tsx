@@ -16,10 +16,9 @@ export default function Proyectos({ t }: { t: Textos }) {
       <div className="grid gap-6 sm:grid-cols-2">
         {lista.map((p) => (
           <Revelar key={p.slug} sonar className="sm:col-span-2">
-            <article className="grid gap-10 rounded-[var(--radio-tarjeta)] bg-black p-8 text-white sm:p-12 lg:grid-cols-[1.4fr_0.6fr] lg:items-end">
+            <article className="grid gap-10 rounded-[var(--radio-tarjeta)] bg-black p-8 text-white sm:p-12 lg:grid-cols-[1.4fr_0.6fr] lg:items-center">
               <div>
-                <span className="font-display text-sm font-semibold tracking-tight text-white/40">01</span>
-                <h3 className="mt-4 font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">{p.titulo}</h3>
+                <h3 className="font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">{p.titulo}</h3>
                 <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/70">{p.resumen}</p>
                 <ul className="mt-8 flex flex-wrap gap-2">
                   {p.tecnologias.map((tec) => (
@@ -33,13 +32,19 @@ export default function Proyectos({ t }: { t: Textos }) {
                   </div>
                 )}
               </div>
-              {p.destacado && (
-                <div>
-                  <p className="texto-tornasol font-display text-7xl font-extrabold tracking-[-0.05em] sm:text-8xl">
-                    {p.destacado.cifra}
-                  </p>
-                  <p className="mt-2 text-white/60">{p.destacado.texto}</p>
-                </div>
+              {p.imagen && (
+                <figure>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={p.imagen.src}
+                    alt={p.imagen.alt}
+                    width={820}
+                    height={1137}
+                    loading="lazy"
+                    className="aspect-[4/5] w-full rounded-[20px] object-cover"
+                  />
+                  <figcaption className="mt-3 text-sm text-white/50">{p.imagen.pie}</figcaption>
+                </figure>
               )}
             </article>
           </Revelar>

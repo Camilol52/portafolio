@@ -14,7 +14,7 @@ export type Proyecto = {
   tecnologias: string[];
   demo?: string; // link a la demo en vivo (opcional)
   codigo?: string; // link al repositorio de GitHub (opcional)
-  destacado?: { cifra: string; texto: string }; // resultado principal, en tornasol
+  imagen?: { src: string; alt: string; pie: string }; // foto a la derecha de la tarjeta
 };
 
 // Datos que no cambian con el idioma
@@ -51,7 +51,11 @@ export const CONTENIDO = {
           resumen:
             "Sistema en Python que convierte un video crudo en un Reel terminado. Transcribe, detecta quién habla, corta sin partir palabras, recorta personas con IA, genera elementos 3D y renderiza todo por código. Validado en producción con un cliente real.",
           tecnologias: ["Python", "Whisper", "FFmpeg", "SAM", "rembg", "OpenCV", "Blender", "Claude"],
-          destacado: { cifra: "3×", texto: "más rápido por video: de 3 horas a 1" },
+          imagen: {
+            src: "/reconocimiento.webp",
+            alt: "Camilo Riaño recibiendo el reconocimiento Hotmart Black Sun",
+            pie: "Reconocimiento Hotmart Black Sun",
+          },
         },
       ] as Proyecto[],
     },
@@ -131,7 +135,11 @@ export const CONTENIDO = {
           resumen:
             "A Python system that turns raw footage into a finished Reel. It transcribes, detects who is speaking, cuts without splitting words, segments people with AI, generates 3D elements and renders everything from code. Validated in production with a real client.",
           tecnologias: ["Python", "Whisper", "FFmpeg", "SAM", "rembg", "OpenCV", "Blender", "Claude"],
-          destacado: { cifra: "3×", texto: "faster per video: from 3 hours to 1" },
+          imagen: {
+            src: "/reconocimiento.webp",
+            alt: "Camilo Riaño receiving the Hotmart Black Sun award",
+            pie: "Hotmart Black Sun award",
+          },
         },
       ] as Proyecto[],
     },
