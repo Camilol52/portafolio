@@ -43,11 +43,11 @@ export default function Proyectos({ t }: { t: Textos }) {
                     src={p.imagen.src}
                     alt={p.imagen.alt}
                     width={820}
-                    height={820}
+                    height={918}
                     loading="lazy"
-                    className="aspect-square w-full rounded-[20px] object-cover"
+                    className="h-auto w-full rounded-[20px]"
                   />
-                  <figcaption className="mt-3 text-sm text-white/50">{p.imagen.pie}</figcaption>
+                  <figcaption className="mt-4 text-sm font-medium text-white/70">{p.imagen.pie}</figcaption>
                 </figure>
               )}
             </article>
