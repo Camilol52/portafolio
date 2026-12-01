@@ -33,15 +33,15 @@ function aparecer(retraso: number) {
 // líquido, sin recuadro. La parte de abajo se desvanece (mask-image) para
 // que el cuerpo "salga" de la escena, y un resplandor plateado muy suave
 // (drop-shadow) la separa del fondo oscuro.
-function Foto() {
+function Foto({ className = "" }: { className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src="/foto.webp"
       alt={PERFIL.nombre}
       width={900}
-      height={1013}
-      className="h-auto w-full select-none [filter:drop-shadow(0_0_40px_rgb(210_220_240/0.12))] [mask-image:linear-gradient(to_bottom,black_80%,transparent)]"
+      height={1499}
+      className={`select-none [filter:drop-shadow(0_0_40px_rgb(210_220_240/0.12))] [mask-image:linear-gradient(to_bottom,black_82%,transparent)] ${className}`}
       draggable={false}
     />
   );
@@ -118,9 +118,9 @@ export default function Hero({ t }: { t: Textos }) {
         </motion.div>
 
         {/* Celular: la foto va debajo del texto */}
-        <motion.div style={{ opacity: opacidad }} className="mx-auto -mb-20 w-full max-w-[18rem] md:hidden">
+        <motion.div style={{ opacity: opacidad }} className="mx-auto -mb-20 w-full max-w-[16rem] md:hidden">
           <motion.div {...emerger}>
-            <Foto />
+            <Foto className="h-auto w-full" />
           </motion.div>
         </motion.div>
       </div>
@@ -128,10 +128,11 @@ export default function Hero({ t }: { t: Textos }) {
       {/* Computador: la silueta sale desde el borde inferior de la tarjeta */}
       <motion.div
         style={{ y: fotoY, opacity: opacidad }}
-        className="pointer-events-none absolute bottom-0 right-[max(1.5rem,calc((100%-72rem)/2))] hidden w-[40%] max-w-[600px] md:block"
+        // Alto fijo (88 % de la tarjeta) para que la cabeza quede a la altura del texto
+        className="pointer-events-none absolute bottom-0 right-[max(1rem,calc((100%-72rem)/2))] top-[26%] hidden md:block lg:top-[12%]"
       >
-        <motion.div {...emerger}>
-          <Foto />
+        <motion.div {...emerger} className="h-full">
+          <Foto className="h-full w-auto" />
         </motion.div>
       </motion.div>
 
