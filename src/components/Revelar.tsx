@@ -32,7 +32,9 @@ export default function Revelar({
     <motion.div
       className={className}
       initial={{ opacity: 0, filter: "blur(10px)", ...DESDE[desde] }}
-      whileInView={{ opacity: 1, filter: "blur(0px)", x: 0, y: 0 }}
+      // transitionEnd: al terminar se quita el filtro (si queda "blur(0px)" activo,
+      // el navegador lo dibuja en una capa aparte y puede verse un borde rectangular)
+      whileInView={{ opacity: 1, filter: "blur(0px)", x: 0, y: 0, transitionEnd: { filter: "none" } }}
       viewport={{ amount: 0.3, once: false }}
       onViewportEnter={sonar ? deslizar : undefined}
       transition={{ duration: 1, delay: retraso, ease: [0.22, 1, 0.36, 1] }}

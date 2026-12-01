@@ -14,25 +14,26 @@ import Boton from "./Boton";
 
 const SUAVE = [0.22, 1, 0.36, 1] as const; // curva "salida suave" (como expo out)
 
-// Entrada de la foto: sube desde abajo mientras se enfoca
+// Entrada de la foto: sube desde abajo mientras se enfoca.
+// transitionEnd quita el filtro al terminar: un "blur(0px)" que queda activo
+// crea una capa aparte en la tarjeta de video y deja un borde rectangular visible.
 const emerger = {
   initial: { opacity: 0, y: 90, filter: "blur(18px)" },
-  animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+  animate: { opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } },
   transition: { duration: 1.6, delay: 0.2, ease: SUAVE },
 };
 
 function aparecer(retraso: number) {
   return {
     initial: { opacity: 0, y: 30, filter: "blur(12px)" },
-    animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+    animate: { opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } },
     transition: { duration: 1.1, delay: retraso, ease: SUAVE },
   };
 }
 
 // Silueta recortada (PNG/WebP transparente) puesta DIRECTO sobre el metal
 // líquido, sin recuadro. La parte de abajo se desvanece (mask-image) para
-// que el cuerpo "salga" de la escena, y un resplandor plateado muy suave
-// (drop-shadow) la separa del fondo oscuro.
+// que el cuerpo "salga" de la escena.
 function Foto({ className = "" }: { className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
@@ -41,7 +42,9 @@ function Foto({ className = "" }: { className?: string }) {
       alt={PERFIL.nombre}
       width={908}
       height={1499}
-      className={`select-none [filter:drop-shadow(0_0_40px_rgb(210_220_240/0.12))] [mask-image:linear-gradient(to_bottom,black_82%,transparent)] ${className}`}
+      // OJO: nada de filter/drop-shadow aquí. Ese brillo sale de la caja de la
+      // imagen y la máscara lo corta en línea recta → se ve un "recuadro".
+      className={`select-none [mask-image:linear-gradient(to_bottom,black_82%,transparent)] ${className}`}
       draggable={false}
     />
   );
