@@ -6,13 +6,20 @@
 //  2) SALIDA (atada al scroll): al bajar, el texto y la foto suben a
 //     distinta velocidad (efecto parallax) y se desvanecen.
 // ─────────────────────────────────────────────────────────────
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { PERFIL, type Textos } from "@/data/contenido";
 import FondoTornasol from "./FondoTornasol";
 import Boton from "./Boton";
 
 const SUAVE = [0.22, 1, 0.36, 1] as const; // curva "salida suave" (como expo out)
+
+// Entrada de la foto: sube desde abajo mientras se enfoca
+const emerger = {
+  initial: { opacity: 0, y: 90, filter: "blur(18px)" },
+  animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+  transition: { duration: 1.6, delay: 0.2, ease: SUAVE },
+};
 
 function aparecer(retraso: number) {
   return {
@@ -22,31 +29,21 @@ function aparecer(retraso: number) {
   };
 }
 
+// Silueta recortada (PNG/WebP transparente) puesta DIRECTO sobre el metal
+// líquido, sin recuadro. La parte de abajo se desvanece (mask-image) para
+// que el cuerpo "salga" de la escena, y un resplandor plateado muy suave
+// (drop-shadow) la separa del fondo oscuro.
 function Foto() {
-  // Se comprueba en el navegador si existe public/foto.jpg antes de mostrarla
-  const [estado, setEstado] = useState<"cargando" | "ok" | "falla">("cargando");
-  useEffect(() => {
-    const img = new Image();
-    img.onload = () => setEstado("ok");
-    img.onerror = () => setEstado("falla");
-    img.src = "/foto.jpg";
-  }, []);
   return (
-    <div className="vidrio relative aspect-[4/5] w-full overflow-hidden rounded-[var(--radio-tarjeta)] p-2">
-      {estado !== "ok" ? (
-        // Marcador mientras no exista public/foto.jpg
-        <div className="flex h-full w-full items-center justify-center rounded-[20px] bg-white/5">
-          <span className="font-display text-6xl font-bold text-white/50">CR</span>
-        </div>
-      ) : (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src="/foto.jpg"
-          alt={PERFIL.nombre}
-          className="h-full w-full rounded-[20px] object-cover"
-        />
-      )}
-    </div>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/foto.webp"
+      alt={PERFIL.nombre}
+      width={900}
+      height={1013}
+      className="h-auto w-full select-none [filter:drop-shadow(0_0_40px_rgb(210_220_240/0.12))] [mask-image:linear-gradient(to_bottom,black_80%,transparent)]"
+      draggable={false}
+    />
   );
 }
 
@@ -54,8 +51,7 @@ export default function Hero({ t }: { t: Textos }) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const textoY = useTransform(scrollYProgress, [0, 1], [0, -160]);
-  const fotoY = useTransform(scrollYProgress, [0, 1], [0, -60]);
-  const fotoEscala = useTransform(scrollYProgress, [0, 1], [1, 0.9]);
+  const fotoY = useTransform(scrollYProgress, [0, 1], [0, 80]); // la foto baja más lento: profundidad
   const opacidad = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
   // La tarjeta del inicio se aleja al bajar: se encoge y redondea más
   const tarjetaEscala = useTransform(scrollYProgress, [0, 1], [1, 0.92]);
@@ -74,7 +70,7 @@ export default function Hero({ t }: { t: Textos }) {
       {/* Velo oscuro: más fuerte a la izquierda, donde está el texto */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/35" />
 
-      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-6 pb-20 pt-32 md:grid-cols-[1.35fr_0.65fr]">
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 px-6 pb-20 pt-32 md:grid-cols-[1.35fr_0.65fr]">
         <motion.div style={{ y: textoY, opacity: opacidad }}>
           <motion.p {...aparecer(0.5)} className="mb-3 text-lg text-white/70">
             {t.hero.saludo}
@@ -121,24 +117,28 @@ export default function Hero({ t }: { t: Textos }) {
           </motion.div>
         </motion.div>
 
-        <motion.div
-          style={{ y: fotoY, scale: fotoEscala, opacity: opacidad }}
-          className="mx-auto w-full max-w-[19rem] md:max-w-none"
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.85, filter: "blur(20px)", rotate: -3 }}
-            animate={{ opacity: 1, scale: 1, filter: "blur(0px)", rotate: 0 }}
-            transition={{ duration: 1.4, delay: 0.2, ease: SUAVE }}
-          >
+        {/* Celular: la foto va debajo del texto */}
+        <motion.div style={{ opacity: opacidad }} className="mx-auto -mb-20 w-full max-w-[18rem] md:hidden">
+          <motion.div {...emerger}>
             <Foto />
           </motion.div>
         </motion.div>
       </div>
 
+      {/* Computador: la silueta sale desde el borde inferior de la tarjeta */}
+      <motion.div
+        style={{ y: fotoY, opacity: opacidad }}
+        className="pointer-events-none absolute bottom-0 right-[max(1.5rem,calc((100%-72rem)/2))] hidden w-[40%] max-w-[600px] md:block"
+      >
+        <motion.div {...emerger}>
+          <Foto />
+        </motion.div>
+      </motion.div>
+
       {/* Indicador para bajar */}
       <motion.div
         {...aparecer(2.2)}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-xs uppercase tracking-[0.3em] text-white/50"
+        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 text-xs uppercase tracking-[0.3em] text-white/50 md:block"
       >
         <motion.span animate={{ y: [0, 6, 0] }} transition={{ duration: 2, repeat: Infinity }} className="block">
           Scroll ↓

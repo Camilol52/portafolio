@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Foto original sin editar (no se publica)
+/public/a_high_resolution_cutout_isolated_portrait_on_a_t.png
