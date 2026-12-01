@@ -39,7 +39,7 @@ function Foto({ className = "" }: { className?: string }) {
     <img
       src="/foto.webp"
       alt={PERFIL.nombre}
-      width={900}
+      width={908}
       height={1499}
       className={`select-none [filter:drop-shadow(0_0_40px_rgb(210_220_240/0.12))] [mask-image:linear-gradient(to_bottom,black_82%,transparent)] ${className}`}
       draggable={false}
