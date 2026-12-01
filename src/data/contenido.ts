@@ -66,7 +66,7 @@ export const CONTENIDO = {
       // (1,7M reproducciones, 25 creativos en 3 días) irán en /audiovisual.
       cifras: [
         { valor: 3, prefijo: "", sufijo: "×", decimales: 0, texto: "más rápido editando cada video con mi sistema de IA" },
-        { valor: 11, prefijo: "", sufijo: "", decimales: 0, texto: "herramientas propias para automatizar producción" },
+        { valor: 8, prefijo: "", sufijo: "", decimales: 0, texto: "videos al día con mi sistema, revisiones incluidas" },
         { valor: 9, prefijo: "", sufijo: "K+", decimales: 0, texto: "líneas de Python en automatización de video" },
         { valor: 5, prefijo: "$", sufijo: "M+", decimales: 0, texto: "USD en ventas del ecosistema donde lideré producción" },
       ],
@@ -144,7 +144,7 @@ export const CONTENIDO = {
       ],
       cifras: [
         { valor: 3, prefijo: "", sufijo: "×", decimales: 0, texto: "faster editing per video with my AI system" },
-        { valor: 11, prefijo: "", sufijo: "", decimales: 0, texto: "in-house tools to automate production" },
+        { valor: 8, prefijo: "", sufijo: "", decimales: 0, texto: "videos a day with my system, revisions included" },
         { valor: 9, prefijo: "", sufijo: "K+", decimales: 0, texto: "lines of Python in video automation" },
         { valor: 5, prefijo: "$", sufijo: "M+", decimales: 0, texto: "USD in sales across the ecosystem where I led production" },
       ],
