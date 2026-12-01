@@ -19,7 +19,11 @@ export default function Proyectos({ t }: { t: Textos }) {
             <article className="grid gap-10 rounded-[var(--radio-tarjeta)] bg-black p-8 text-white sm:p-12 lg:grid-cols-[1.4fr_0.6fr] lg:items-center">
               <div>
                 <h3 className="font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">{p.titulo}</h3>
-                <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/70">{p.resumen}</p>
+                <div className="mt-5 max-w-2xl space-y-4 text-lg leading-relaxed text-white/70">
+                  {p.resumen.map((parrafo, i) => (
+                    <p key={i}>{parrafo}</p>
+                  ))}
+                </div>
                 <ul className="mt-8 flex flex-wrap gap-2">
                   {p.tecnologias.map((tec) => (
                     <li key={tec} className="vidrio rounded-full px-4 py-1.5 text-sm">{tec}</li>
@@ -39,9 +43,9 @@ export default function Proyectos({ t }: { t: Textos }) {
                     src={p.imagen.src}
                     alt={p.imagen.alt}
                     width={820}
-                    height={1137}
+                    height={820}
                     loading="lazy"
-                    className="aspect-[4/5] w-full rounded-[20px] object-cover"
+                    className="aspect-square w-full rounded-[20px] object-cover"
                   />
                   <figcaption className="mt-3 text-sm text-white/50">{p.imagen.pie}</figcaption>
                 </figure>

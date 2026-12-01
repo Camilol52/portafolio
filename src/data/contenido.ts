@@ -10,7 +10,7 @@ export type Idioma = (typeof IDIOMAS)[number];
 export type Proyecto = {
   slug: string; // nombre corto para la URL: /es/proyectos/<slug>
   titulo: string;
-  resumen: string;
+  resumen: string[]; // uno o varios párrafos
   tecnologias: string[];
   demo?: string; // link a la demo en vivo (opcional)
   codigo?: string; // link al repositorio de GitHub (opcional)
@@ -48,8 +48,10 @@ export const CONTENIDO = {
         {
           slug: "edicion-automatizada",
           titulo: "Edición de video automatizada con IA",
-          resumen:
-            "Sistema en Python que convierte un video crudo en un Reel terminado. Transcribe, detecta quién habla, corta sin partir palabras, recorta personas con IA, genera elementos 3D y renderiza todo por código. Validado en producción con un cliente real.",
+          resumen: [
+            "Como Filmmaker Team Lead dirigí un equipo de 5 filmmakers y 3 estudios en las campañas y lanzamientos de un ecosistema que alcanzó el reconocimiento Hotmart Black Sun. Escalar ese volumen de contenido y publicidad me mostró dónde se perdía el tiempo: cortar, buscar tomas, sonorizar y repetir cada versión.",
+            "De ahí nació este sistema en Python. Transcribe con Whisper, detecta quién habla, corta sin partir palabras, recorta personas con IA, genera elementos 3D y renderiza el video completo por código. Hoy un Reel que tomaba 3 horas sale en una, y ya está validado en producción con un cliente real.",
+          ],
           tecnologias: ["Python", "Whisper", "FFmpeg", "SAM", "rembg", "OpenCV", "Blender", "Claude"],
           imagen: {
             src: "/reconocimiento.webp",
@@ -132,8 +134,10 @@ export const CONTENIDO = {
         {
           slug: "edicion-automatizada",
           titulo: "AI-automated video editing",
-          resumen:
-            "A Python system that turns raw footage into a finished Reel. It transcribes, detects who is speaking, cuts without splitting words, segments people with AI, generates 3D elements and renders everything from code. Validated in production with a real client.",
+          resumen: [
+            "As Filmmaker Team Lead I ran a team of 5 filmmakers and 3 studios on the campaigns and launches of an ecosystem that earned the Hotmart Black Sun award. Scaling that volume of content and ads showed me where the time went: cutting, finding shots, sound design and redoing every version.",
+            "That's where this Python system came from. It transcribes with Whisper, detects who is speaking, cuts without splitting words, segments people with AI, generates 3D elements and renders the whole video from code. A Reel that took 3 hours now takes one, and it's validated in production with a real client.",
+          ],
           tecnologias: ["Python", "Whisper", "FFmpeg", "SAM", "rembg", "OpenCV", "Blender", "Claude"],
           imagen: {
             src: "/reconocimiento.webp",
