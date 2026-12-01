@@ -48,21 +48,48 @@ export const CONTENIDO = {
     sobreMi: {
       titulo: "Sobre mí",
       texto: [
-        "Soy Ingeniero Multimedia de la Universidad de San Buenaventura. Durante años creé contenido, piezas gráficas y audiovisuales para marcas.",
-        "Hoy uno esa base de imagen, video, audio y producto visual con la ingeniería de IA. Construyo sistemas que entienden, generan y automatizan contenido.",
+        "Soy Ingeniero Multimedia de la Universidad de San Buenaventura, con más de 4 años en producción audiovisual, contenido digital y performance creative.",
+        "He liderado equipos de filmmakers, coordinado estudios de producción y creado campañas para marcas que buscan vender, no solo verse bien. Desde hace tiempo uso IA generativa para producir más rápido y con más posibilidades creativas.",
+        "Hoy llevo esa experiencia a la ingeniería de IA. Construyo sistemas que entienden, generan y automatizan imagen, video y audio, con el criterio de alguien que conoce el producto final.",
+      ],
+      // Cifras reales de la hoja de vida (se animan al aparecer)
+      cifras: [
+        { valor: 4, prefijo: "", sufijo: "+", decimales: 0, texto: "años en producción audiovisual" },
+        { valor: 1.7, prefijo: "", sufijo: "M", decimales: 1, texto: "reproducciones en un solo contenido orgánico" },
+        { valor: 5, prefijo: "$", sufijo: "M+", decimales: 0, texto: "USD de facturación en el ecosistema donde lideré producción" },
+        { valor: 25, prefijo: "", sufijo: "", decimales: 0, texto: "creativos publicitarios producidos en 3 días" },
       ],
     },
     habilidades: {
       titulo: "Habilidades",
       grupos: [
-        { nombre: "IA", items: ["LLM APIs", "RAG", "Agentes", "Prompt engineering", "Evaluaciones"] },
-        { nombre: "Ingeniería", items: ["Python", "TypeScript", "React / Next.js", "Git", "Docker", "SQL"] },
-        { nombre: "Multimedia", items: ["Video", "Audio", "Visión por computador", "Diseño UX/UI", "FFmpeg"] },
+        {
+          nombre: "IA",
+          items: ["APIs de LLM (Claude, OpenAI)", "Agentes y RAG", "Prompt engineering", "Video generativo (Kling, Veo, Higgsfield)", "Voz con IA (ElevenLabs)", "Transcripción (Whisper)", "Segmentación de imagen (SAM, rembg)"],
+        },
+        {
+          nombre: "Ingeniería",
+          items: ["Python", "TypeScript", "React / Next.js", "HTML, CSS y JavaScript", "Git y GitHub", "Automatización con FFmpeg", "Shaders WebGL", "Despliegue en Vercel"],
+        },
+        {
+          nombre: "Video e imagen",
+          items: ["4K, HDR y códecs (H.264, H.265, ProRes)", "Color grading (DaVinci Resolve)", "Edición (Premiere Pro)", "Motion graphics (After Effects)", "Animación 3D (Blender)", "Formatos 9:16 para Reels y Ads", "Iluminación y multicámara"],
+        },
+        {
+          nombre: "Audio y producto",
+          items: ["Audio profesional y mezcla (Audition)", "Producción de podcast", "Performance creative y hooks", "Storytelling", "Diseño UX/UI (Figma)", "Liderazgo de equipos creativos"],
+        },
       ],
     },
     formacion: {
       titulo: "Formación",
-      items: [{ titulo: "Ingeniería Multimedia", lugar: "Universidad de San Buenaventura", fecha: "" }],
+      items: [
+        { titulo: "Ingeniería Multimedia", lugar: "Universidad de San Buenaventura", fecha: "2024" },
+        { titulo: "Diplomado en Animación 3D Avanzada", lugar: "Universidad Nacional de Colombia", fecha: "2024" },
+        { titulo: "Diplomado en Arte y Comunicación Visual", lugar: "Universidad de San Buenaventura", fecha: "2021 a 2023" },
+        { titulo: "Diplomado en Habilidades Gerenciales", lugar: "Universidad de San Buenaventura", fecha: "2021 a 2023" },
+        { titulo: "Inglés B2", lugar: "Idioma", fecha: "" },
+      ],
     },
     sonido: { activar: "Activar sonido", desactivar: "Silenciar" },
     contacto: {
@@ -91,21 +118,47 @@ export const CONTENIDO = {
     sobreMi: {
       titulo: "About",
       texto: [
-        "I'm a Multimedia Engineer from Universidad de San Buenaventura. For years I created content, graphics and video for brands.",
-        "Today I combine that foundation in image, video, audio and visual product with AI engineering. I build systems that understand, generate and automate content.",
+        "I'm a Multimedia Engineer from Universidad de San Buenaventura, with 4+ years in video production, digital content and performance creative.",
+        "I've led teams of filmmakers, coordinated production studios and built campaigns for brands that need to sell, not just look good. I've been using generative AI for a while to produce faster and with more creative range.",
+        "Now I'm bringing that experience to AI engineering. I build systems that understand, generate and automate image, video and audio, with the eye of someone who knows the final product.",
+      ],
+      cifras: [
+        { valor: 4, prefijo: "", sufijo: "+", decimales: 0, texto: "years in video production" },
+        { valor: 1.7, prefijo: "", sufijo: "M", decimales: 1, texto: "views on a single organic piece" },
+        { valor: 5, prefijo: "$", sufijo: "M+", decimales: 0, texto: "USD in revenue across the ecosystem where I led production" },
+        { valor: 25, prefijo: "", sufijo: "", decimales: 0, texto: "ad creatives produced in 3 days" },
       ],
     },
     habilidades: {
       titulo: "Skills",
       grupos: [
-        { nombre: "AI", items: ["LLM APIs", "RAG", "Agents", "Prompt engineering", "Evals"] },
-        { nombre: "Engineering", items: ["Python", "TypeScript", "React / Next.js", "Git", "Docker", "SQL"] },
-        { nombre: "Multimedia", items: ["Video", "Audio", "Computer vision", "UX/UI design", "FFmpeg"] },
+        {
+          nombre: "AI",
+          items: ["LLM APIs (Claude, OpenAI)", "Agents and RAG", "Prompt engineering", "Generative video (Kling, Veo, Higgsfield)", "AI voice (ElevenLabs)", "Transcription (Whisper)", "Image segmentation (SAM, rembg)"],
+        },
+        {
+          nombre: "Engineering",
+          items: ["Python", "TypeScript", "React / Next.js", "HTML, CSS and JavaScript", "Git and GitHub", "FFmpeg automation", "WebGL shaders", "Deploying on Vercel"],
+        },
+        {
+          nombre: "Video and image",
+          items: ["4K, HDR and codecs (H.264, H.265, ProRes)", "Color grading (DaVinci Resolve)", "Editing (Premiere Pro)", "Motion graphics (After Effects)", "3D animation (Blender)", "9:16 formats for Reels and Ads", "Lighting and multicam"],
+        },
+        {
+          nombre: "Audio and product",
+          items: ["Pro audio and mixing (Audition)", "Podcast production", "Performance creative and hooks", "Storytelling", "UX/UI design (Figma)", "Leading creative teams"],
+        },
       ],
     },
     formacion: {
       titulo: "Education",
-      items: [{ titulo: "Multimedia Engineering", lugar: "Universidad de San Buenaventura", fecha: "" }],
+      items: [
+        { titulo: "Multimedia Engineering", lugar: "Universidad de San Buenaventura", fecha: "2024" },
+        { titulo: "Diploma in Advanced 3D Animation", lugar: "Universidad Nacional de Colombia", fecha: "2024" },
+        { titulo: "Diploma in Art and Visual Communication", lugar: "Universidad de San Buenaventura", fecha: "2021 to 2023" },
+        { titulo: "Diploma in Management Skills", lugar: "Universidad de San Buenaventura", fecha: "2021 to 2023" },
+        { titulo: "English B2", lugar: "Language", fecha: "" },
+      ],
     },
     sonido: { activar: "Turn sound on", desactivar: "Mute" },
     contacto: {
