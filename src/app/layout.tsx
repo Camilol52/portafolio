@@ -26,7 +26,7 @@ const geistMono = Geist_Mono({
 // Título y descripción que ven Google y LinkedIn al compartir el link.
 export const metadata: Metadata = {
   title: "Camilo Riaño | AI Engineer",
-  description: "AI Engineer, Generative AI & Multimedia. Agentes, RAG y flujos de imagen, video y audio con IA.",
+  description: "AI Engineer. Automatización de procesos, agentes, RAG y aplicaciones con modelos de lenguaje.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

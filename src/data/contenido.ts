@@ -32,9 +32,9 @@ export const CONTENIDO = {
     hero: {
       saludo: "Hola, soy",
       cargo: "AI Engineer",
-      especialidad: "Generative AI & Multimedia",
+      especialidad: "AI Automation & LLM Applications",
       frase:
-        "Construyo aplicaciones con IA generativa, como agentes, RAG y modelos de lenguaje, y flujos de imagen, video y audio impulsados por IA.",
+        "Construyo soluciones con IA que automatizan procesos y ahorran tiempo: agentes, RAG y aplicaciones con modelos de lenguaje, de la idea a producción.",
       ctaProyectos: "Ver proyectos",
       ctaCv: "Descargar CV",
     },
@@ -65,7 +65,7 @@ export const CONTENIDO = {
       texto: [
         "Soy Ingeniero Multimedia de la Universidad de San Buenaventura, con más de 4 años en producción audiovisual, contenido digital y performance creative.",
         "He liderado equipos de filmmakers, coordinado estudios de producción y creado campañas para marcas que buscan vender, no solo verse bien. En el camino empecé a construir mis propias herramientas con IA para automatizar la edición, y hoy un video que me tomaba 3 horas lo resuelvo en una.",
-        "Hoy llevo esa experiencia a la ingeniería de IA. Construyo sistemas que entienden, generan y automatizan imagen, video y audio, con el criterio de alguien que conoce el producto final.",
+        "Hoy llevo esa experiencia a la ingeniería de IA. Construyo sistemas que procesan información, generan contenido y automatizan tareas, con el criterio de alguien que conoce el producto final.",
       ],
       // Cifras reales (se animan al aparecer). Las de producción audiovisual
       // (1,7M reproducciones, 25 creativos en 3 días) irán en /audiovisual.
@@ -118,9 +118,9 @@ export const CONTENIDO = {
     hero: {
       saludo: "Hi, I'm",
       cargo: "AI Engineer",
-      especialidad: "Generative AI & Multimedia",
+      especialidad: "AI Automation & LLM Applications",
       frase:
-        "I build generative AI applications, like agents, RAG and language models, plus AI-powered image, video and audio pipelines.",
+        "I build AI solutions that automate processes and save time: agents, RAG and language model applications, from idea to production.",
       ctaProyectos: "View projects",
       ctaCv: "Download CV",
     },
@@ -151,7 +151,7 @@ export const CONTENIDO = {
       texto: [
         "I'm a Multimedia Engineer from Universidad de San Buenaventura, with 4+ years in video production, digital content and performance creative.",
         "I've led teams of filmmakers, coordinated production studios and built campaigns for brands that need to sell, not just look good. Along the way I started building my own AI tools to automate editing, and a video that used to take me 3 hours now takes one.",
-        "Now I'm bringing that experience to AI engineering. I build systems that understand, generate and automate image, video and audio, with the eye of someone who knows the final product.",
+        "Now I'm bringing that experience to AI engineering. I build systems that process information, generate content and automate tasks, with the eye of someone who knows the final product.",
       ],
       cifras: [
         { valor: 3, prefijo: "", sufijo: "×", decimales: 0, texto: "faster editing per video with my AI system" },
