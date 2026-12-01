@@ -14,7 +14,7 @@ export default function Proyectos({ t }: { t: Textos }) {
           ? [1, 2, 3, 4].map((n, i) => (
               <Revelar key={n} retraso={(i % 2) * 0.12} desde={i % 2 ? "derecha" : "izquierda"} sonar={i % 2 === 0}>
                 <div className="group flex aspect-[4/3] flex-col justify-between rounded-[var(--radio-tarjeta)] bg-surface p-8 transition-transform duration-700 ease-out hover:-translate-y-1">
-                  <span className="font-serif text-6xl italic text-black/15 transition-colors duration-700 group-hover:text-black/40">
+                  <span className="font-display text-6xl font-bold tracking-tighter text-black/10 transition-colors duration-700 group-hover:text-black/40">
                     0{n}
                   </span>
                   <p className="max-w-xs text-muted">{t.proyectos.vacio}</p>

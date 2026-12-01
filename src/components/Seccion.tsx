@@ -15,7 +15,7 @@ export default function Seccion({
     <section id={id} className="mx-auto w-full max-w-6xl scroll-mt-28 px-6 py-28 sm:py-36">
       {titulo && (
         <Revelar sonar>
-          <h2 className="mb-14 font-serif text-5xl italic tracking-tight sm:text-7xl">{titulo}</h2>
+          <h2 className="mb-14 font-display text-4xl font-bold tracking-[-0.04em] sm:text-6xl">{titulo}</h2>
         </Revelar>
       )}
       {children}

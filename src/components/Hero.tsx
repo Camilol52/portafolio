@@ -36,7 +36,7 @@ function Foto() {
       {estado !== "ok" ? (
         // Marcador mientras no exista public/foto.jpg
         <div className="flex h-full w-full items-center justify-center rounded-[20px] bg-white/5">
-          <span className="font-serif text-7xl italic text-white/60">CR</span>
+          <span className="font-display text-6xl font-bold text-white/50">CR</span>
         </div>
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
@@ -57,13 +57,22 @@ export default function Hero({ t }: { t: Textos }) {
   const fotoY = useTransform(scrollYProgress, [0, 1], [0, -60]);
   const fotoEscala = useTransform(scrollYProgress, [0, 1], [1, 0.9]);
   const opacidad = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
+  // La tarjeta del inicio se aleja al bajar: se encoge y redondea más
+  const tarjetaEscala = useTransform(scrollYProgress, [0, 1], [1, 0.92]);
+  const tarjetaRadio = useTransform(scrollYProgress, [0, 1], [28, 56]);
 
   const letras = PERFIL.nombre.split("");
 
   return (
-    <section ref={ref} id="inicio" className="relative isolate flex min-h-svh items-center overflow-hidden bg-black text-white">
+    // El inicio es una TARJETA oscura con bordes redondeados sobre el fondo blanco
+    <section ref={ref} id="inicio" className="relative p-2 sm:p-3">
+      <motion.div
+        style={{ scale: tarjetaEscala, borderRadius: tarjetaRadio }}
+        className="relative isolate flex min-h-[calc(100svh-1rem)] origin-top items-center overflow-hidden bg-black text-white sm:min-h-[calc(100svh-1.5rem)]"
+      >
       <FondoTornasol />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent" />
+      {/* Velo oscuro: más fuerte a la izquierda, donde está el texto */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/35" />
 
       <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-6 pb-20 pt-32 md:grid-cols-[1.35fr_0.65fr]">
         <motion.div style={{ y: textoY, opacity: opacidad }}>
@@ -90,7 +99,7 @@ export default function Hero({ t }: { t: Textos }) {
           {/* El cargo es lo más grande de la pantalla */}
           <motion.p
             {...aparecer(1.05)}
-            className="texto-tornasol mt-4 pb-2 font-serif text-7xl italic leading-[0.95] tracking-tight sm:text-8xl lg:text-[9.5rem]"
+            className="texto-tornasol mt-5 pb-2 font-display text-[2.9rem] font-extrabold uppercase leading-[0.9] tracking-[-0.045em] sm:text-7xl lg:text-[6.6rem]"
           >
             {t.hero.cargo}
           </motion.p>
@@ -136,8 +145,7 @@ export default function Hero({ t }: { t: Textos }) {
         </motion.span>
       </motion.div>
 
-      {/* Transición suave del negro al blanco del resto del sitio */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-white" />
+      </motion.div>
     </section>
   );
 }

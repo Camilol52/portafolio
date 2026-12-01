@@ -75,12 +75,12 @@ void main(){
   float dif = clamp(dot(n, luz), 0.0, 1.0);
   float esp = pow(clamp(dot(reflect(-luz, n), vec3(0,0,1)), 0.0, 1.0), 24.0);
   float fresnel = pow(1.0 - n.z, 2.0);
-  vec3 metal = vec3(0.06, 0.06, 0.08) + dif * vec3(0.42);
+  vec3 metal = vec3(0.03, 0.03, 0.04) + dif * vec3(0.30);   // metal más oscuro
   vec3 iri = tornasol(h * 1.2 + fresnel * 1.2 + t * 0.02);
   iri = mix(vec3(dot(iri, vec3(0.333))), iri, 0.7);
-  vec3 col = mix(metal, metal * 0.5 + iri * 0.7, 0.25 + fresnel * 0.5);
-  col += esp * 0.6;
-  col *= 1.0 - 0.55 * length(uv * vec2(0.8, 1.1));
+  vec3 col = mix(metal, metal * 0.5 + iri * 0.55, 0.2 + fresnel * 0.45);
+  col += esp * 0.45;
+  col *= 1.0 - 0.65 * length(uv * vec2(0.8, 1.1));            // viñeta más marcada
   gl_FragColor = vec4(col, 1.0);
 }
 `;

@@ -76,39 +76,68 @@ function tono(frec: number, dur: number, vol: number, tipo: OscillatorType = "si
   osc.stop(t + dur + 0.02);
 }
 
-/** Pasar el mouse por un botón: un "tic" muy suave y agudo */
+/** Pasar el mouse por un botón: un "tic" de cristal muy suave */
 export function hover() {
-  if (!puede("hover", 70)) return;
-  tono(2200, 0.06, 0.025);
+  if (!puede("hover", 90)) return;
+  tono(1900, 0.05, 0.012);
 }
 
-/** Presionar un botón: dos tonos cortos, como un clic de cristal */
+/** Presionar un botón: campanita de cristal (dos parciales que se apagan lento) */
 export function clic() {
-  if (!puede("clic", 90)) return;
-  tono(880, 0.09, 0.05, "triangle");
-  setTimeout(() => ctx && tono(1320, 0.07, 0.03), 35);
+  if (!puede("clic", 120)) return;
+  tono(1046, 0.35, 0.028); // do agudo
+  tono(1568, 0.25, 0.012); // quinta encima, más bajita: le da brillo "caro"
 }
 
-/** Algo que entra a escena al hacer scroll: ruido filtrado que "barre" de grave a agudo */
+/**
+ * Algo que entra a escena al hacer scroll. Estilo CINE, no reel:
+ *  - "aire": ruido muy filtrado (solo graves y medios), que respira
+ *    lento (entra en 0.35 s, sale en 1 s) y viaja de izquierda a derecha.
+ *  - "cuerpo": un tono grave (La de 110 Hz) casi imperceptible debajo,
+ *    que da sensación de espacio, como en los tráileres.
+ */
 export function deslizar() {
-  if (!puede("deslizar", 450)) return;
+  if (!puede("deslizar", 900)) return;
   const c = ctx!;
   const t = c.currentTime;
-  const dur = 0.45;
+  const dur = 1.4;
+
+  // Aire
   const buffer = c.createBuffer(1, Math.floor(c.sampleRate * dur), c.sampleRate);
   const datos = buffer.getChannelData(0);
-  for (let i = 0; i < datos.length; i++) datos[i] = Math.random() * 2 - 1;
+  let marron = 0; // ruido "marrón": más grave y suave que el ruido blanco
+  for (let i = 0; i < datos.length; i++) {
+    marron = (marron + 0.02 * (Math.random() * 2 - 1)) / 1.02;
+    datos[i] = marron * 3.5;
+  }
   const ruido = c.createBufferSource();
   ruido.buffer = buffer;
   const filtro = c.createBiquadFilter();
-  filtro.type = "bandpass";
-  filtro.Q.value = 1.2;
-  filtro.frequency.setValueAtTime(350, t);
-  filtro.frequency.exponentialRampToValueAtTime(2400, t + dur);
+  filtro.type = "lowpass";
+  filtro.Q.value = 0.6;
+  filtro.frequency.setValueAtTime(180, t);
+  filtro.frequency.exponentialRampToValueAtTime(900, t + 0.45);
+  filtro.frequency.exponentialRampToValueAtTime(250, t + dur);
+  const paneo = c.createStereoPanner();
+  paneo.pan.setValueAtTime(-0.6, t);
+  paneo.pan.linearRampToValueAtTime(0.6, t + dur);
   const g = c.createGain();
   g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(0.035, t + 0.12);
+  g.gain.exponentialRampToValueAtTime(0.05, t + 0.35);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  ruido.connect(filtro).connect(g).connect(c.destination);
+  ruido.connect(filtro).connect(paneo).connect(g).connect(c.destination);
   ruido.start(t);
+
+  // Cuerpo grave
+  const osc = c.createOscillator();
+  const g2 = c.createGain();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(110, t);
+  osc.frequency.exponentialRampToValueAtTime(98, t + dur);
+  g2.gain.setValueAtTime(0.0001, t);
+  g2.gain.exponentialRampToValueAtTime(0.018, t + 0.4);
+  g2.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  osc.connect(g2).connect(c.destination);
+  osc.start(t);
+  osc.stop(t + dur + 0.05);
 }

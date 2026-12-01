@@ -14,7 +14,7 @@ export default function Contacto({ t }: { t: Textos }) {
   return (
     <Seccion id="contacto">
       <Revelar sonar>
-        <h2 className="font-serif text-7xl italic tracking-tight sm:text-[9rem] sm:leading-none">{t.contacto.titulo}</h2>
+        <h2 className="font-display text-5xl font-bold tracking-[-0.04em] sm:text-8xl sm:leading-none">{t.contacto.titulo}</h2>
       </Revelar>
       <Revelar retraso={0.15}>
         <p className="mt-8 max-w-xl text-xl text-muted">{t.contacto.texto}</p>

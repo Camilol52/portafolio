@@ -1,22 +1,21 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Instrument_Serif, Inter_Tight } from "next/font/google";
+import { Geist_Mono, Inter_Tight, Unbounded } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import ScrollSuave from "@/components/ScrollSuave";
 
-// Dos tipografías, como en las marcas de lujo:
+// Dos tipografías:
+// - Unbounded: "display" ancha y contundente, de alto impacto, para el cargo,
+//   los títulos y los números. Es variable: se puede usar de 200 a 900 de grosor.
 // - Inter Tight: sans moderna y compacta para el texto.
-// - Instrument Serif (itálica): serif editorial para los acentos ("AI Engineer").
 const interTight = Inter_Tight({
   variable: "--font-inter-tight",
   subsets: ["latin"],
 });
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
+const unbounded = Unbounded({
+  variable: "--font-unbounded",
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
 });
 
 const geistMono = Geist_Mono({
@@ -34,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      className={`${interTight.variable} ${instrumentSerif.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${interTight.variable} ${unbounded.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <ScrollSuave />
