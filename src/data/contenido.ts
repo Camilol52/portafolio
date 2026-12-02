@@ -32,6 +32,7 @@ export const CONTENIDO = {
   es: {
     nav: { proyectos: "Proyectos", sobreMi: "Sobre mí", habilidades: "Habilidades", contacto: "Contacto" },
     hero: {
+      titulo: "Ingeniero Multimedia",
       saludo: "Hola, soy",
       cargo: "AI Engineer",
       especialidad: "AI Automation & LLM Applications",
@@ -119,6 +120,7 @@ export const CONTENIDO = {
   en: {
     nav: { proyectos: "Projects", sobreMi: "About", habilidades: "Skills", contacto: "Contact" },
     hero: {
+      titulo: "Multimedia Engineer",
       saludo: "Hi, I'm",
       cargo: "AI Engineer",
       especialidad: "AI Automation & LLM Applications",

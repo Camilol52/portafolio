@@ -73,8 +73,15 @@ export default function Hero({ t, idioma }: { t: Textos; idioma: Idioma }) {
       {/* Velo oscuro: más fuerte a la izquierda, donde está el texto */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/35" />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 px-6 pb-20 pt-32 md:grid-cols-[1.35fr_0.65fr]">
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 px-6 pb-20 pt-32 lg:grid-cols-[1.35fr_0.65fr]">
         <motion.div style={{ y: textoY, opacity: opacidad }}>
+          {/* Título profesional: da credibilidad sin encasillar (píldora de vidrio) */}
+          <motion.p
+            {...aparecer(0.35)}
+            className="vidrio mb-5 inline-flex rounded-full px-4 py-1.5 text-xs font-medium uppercase tracking-[0.22em] text-white/85"
+          >
+            {t.hero.titulo}
+          </motion.p>
           <motion.p {...aparecer(0.5)} className="mb-3 text-lg text-white/70">
             {t.hero.saludo}
           </motion.p>
@@ -98,11 +105,11 @@ export default function Hero({ t, idioma }: { t: Textos; idioma: Idioma }) {
           {/* El cargo es lo más grande de la pantalla */}
           <motion.p
             {...aparecer(1.05)}
-            className="texto-tornasol mt-5 whitespace-nowrap pb-2 font-display text-[clamp(1.6rem,10.4vw,5.5rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.045em] md:text-[clamp(2rem,7.2vw,5.5rem)]"
+            className="texto-tornasol mt-5 whitespace-nowrap pb-2 font-display text-[clamp(1.6rem,10.4vw,5.5rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.045em] lg:text-[clamp(2rem,7.2vw,5.5rem)]"
           >
             {t.hero.cargo}
           </motion.p>
-          <motion.p {...aparecer(1.25)} className="mt-3 text-[clamp(1.1rem,5.5vw,2.75rem)] font-semibold leading-tight tracking-tight text-white md:text-[clamp(1.1rem,3.6vw,2.75rem)]">
+          <motion.p {...aparecer(1.25)} className="mt-3 text-[clamp(1.1rem,5.5vw,2.75rem)] font-semibold leading-tight tracking-tight text-white lg:text-[clamp(1.1rem,3.6vw,2.75rem)]">
             {t.hero.especialidad}
           </motion.p>
 
@@ -125,7 +132,7 @@ export default function Hero({ t, idioma }: { t: Textos; idioma: Idioma }) {
         </motion.div>
 
         {/* Celular: la foto va debajo del texto */}
-        <motion.div style={{ opacity: opacidad }} className="mx-auto -mb-20 w-full max-w-[16rem] md:hidden">
+        <motion.div style={{ opacity: opacidad }} className="mx-auto -mb-20 w-full max-w-[16rem] lg:hidden">
           <motion.div {...emerger}>
             <Foto className="h-auto w-full" />
           </motion.div>
@@ -136,7 +143,7 @@ export default function Hero({ t, idioma }: { t: Textos; idioma: Idioma }) {
       <motion.div
         style={{ y: fotoY, opacity: opacidad }}
         // Alto fijo (88 % de la tarjeta) para que la cabeza quede a la altura del texto
-        className="pointer-events-none absolute bottom-0 right-[max(1rem,calc((100%-72rem)/2))] top-[26%] hidden md:block lg:top-[12%]"
+        className="pointer-events-none absolute bottom-0 right-[max(1rem,calc((100%-72rem)/2))] top-[12%] hidden lg:block"
       >
         <motion.div {...emerger} className="h-full">
           <Foto className="h-full w-auto" />
@@ -146,7 +153,7 @@ export default function Hero({ t, idioma }: { t: Textos; idioma: Idioma }) {
       {/* Indicador para bajar */}
       <motion.div
         {...aparecer(2.2)}
-        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 text-xs uppercase tracking-[0.3em] text-white/50 md:block"
+        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 text-xs uppercase tracking-[0.3em] text-white/50 lg:block"
       >
         <motion.span animate={{ y: [0, 6, 0] }} transition={{ duration: 2, repeat: Infinity }} className="block">
           Scroll ↓
