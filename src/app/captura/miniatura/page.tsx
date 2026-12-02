@@ -12,7 +12,7 @@ const MULTICOLOR =
 export default function Miniatura() {
   return (
     <main className="relative isolate flex h-[630px] w-[1200px] items-center justify-center overflow-hidden bg-black text-white">
-      <FondoTornasol automatico />
+      <FondoTornasol automatico nitido />
       {/* velo: oscurece para que el texto resalte */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(0_0_0/0.3)_0%,rgb(0_0_0/0.55)_100%)]" />
       <p

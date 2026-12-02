@@ -89,14 +89,17 @@ void main(){
 // automatico = suelta ondas solas (para la imagen de vista previa, donde no hay cursor)
 // desfase = segundos que se adelanta el líquido (otra forma de las ondas)
 // viveza = cuánto se ve el tornasol (0 = como en el inicio del portafolio)
+// nitido = resolución completa (para imágenes; en la web se dibuja al 60 % para ahorrar batería)
 export default function FondoTornasol({
   automatico = false,
   desfase = 0,
   viveza = 0,
+  nitido = false,
 }: {
   automatico?: boolean;
   desfase?: number;
   viveza?: number;
+  nitido?: boolean;
 }) {
   const lienzo = useRef<HTMLCanvasElement>(null);
 
@@ -130,7 +133,7 @@ export default function FondoTornasol({
     const uViveza = gl.getUniformLocation(prog, "viveza");
 
     const ajustar = () => {
-      const escala = Math.min(window.devicePixelRatio, 1.5) * 0.6;
+      const escala = nitido ? window.devicePixelRatio : Math.min(window.devicePixelRatio, 1.5) * 0.6;
       canvas.width = canvas.clientWidth * escala;
       canvas.height = canvas.clientHeight * escala;
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -212,7 +215,7 @@ export default function FondoTornasol({
       window.removeEventListener("pointerdown", alTocar);
       if (auto) window.clearInterval(auto);
     };
-  }, [automatico, desfase, viveza]);
+  }, [automatico, desfase, viveza, nitido]);
 
   return (
     <canvas
