@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [{ source: "/", destination: "/es", permanent: true }];
   },
+  // Sin el ícono "N" de desarrollo (estorba en las capturas de la imagen de vista previa)
+  devIndicators: false,
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

@@ -85,7 +85,8 @@ void main(){
 }
 `;
 
-export default function FondoTornasol() {
+// automatico = suelta ondas solas (para la imagen de vista previa, donde no hay cursor)
+export default function FondoTornasol({ automatico = false }: { automatico?: boolean }) {
   const lienzo = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -156,6 +157,15 @@ export default function FondoTornasol() {
     const alTocar = (e: PointerEvent) => soltarGota(e.clientX, e.clientY, true);
     window.addEventListener("pointermove", alMover);
     window.addEventListener("pointerdown", alTocar);
+    // Modo automático: gotas cerca del centro cada 0,45 s
+    const r0 = canvas.getBoundingClientRect();
+    const auto = automatico
+      ? window.setInterval(() => {
+          const x = r0.left + r0.width * (0.3 + Math.random() * 0.4);
+          const y = r0.top + r0.height * (0.25 + Math.random() * 0.5);
+          soltarGota(x, y, true);
+        }, 450)
+      : 0;
 
     const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -187,8 +197,9 @@ export default function FondoTornasol() {
       window.removeEventListener("resize", ajustar);
       window.removeEventListener("pointermove", alMover);
       window.removeEventListener("pointerdown", alTocar);
+      if (auto) window.clearInterval(auto);
     };
-  }, []);
+  }, [automatico]);
 
   return (
     <canvas
