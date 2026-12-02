@@ -32,7 +32,8 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://ing-camilo.vercel.app"),
   openGraph: {
     title: "Camilo Riaño | AI Engineer · Ingeniero Multimedia",
-    description: "AI Automation & LLM Applications. Python, agentes, RAG y automatización de procesos.",
+    description:
+      "AI Automation & LLM Applications. Ingeniero Multimedia que construye soluciones con Python, agentes, RAG y automatización de procesos.",
     url: "https://ing-camilo.vercel.app/es",
     siteName: "Camilo Riaño",
     locale: "es_CO",
