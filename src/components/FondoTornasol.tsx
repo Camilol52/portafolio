@@ -25,6 +25,7 @@ precision highp float;
 uniform vec2 res;
 uniform float t;
 uniform vec2 mouse;
+uniform float viveza; // 0 = normal; más = tornasol más visible
 uniform vec3 gotas[${MAX_GOTAS}]; // x, y, momento en que cayó (-1 = vacía)
 
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -78,7 +79,7 @@ void main(){
   vec3 metal = vec3(0.03, 0.03, 0.04) + dif * vec3(0.30);   // metal más oscuro
   vec3 iri = tornasol(h * 1.2 + fresnel * 1.2 + t * 0.02);
   iri = mix(vec3(dot(iri, vec3(0.333))), iri, 0.7);
-  vec3 col = mix(metal, metal * 0.5 + iri * 0.55, 0.2 + fresnel * 0.45);
+  vec3 col = mix(metal, metal * 0.5 + iri * (0.55 + viveza * 0.35), clamp(0.2 + fresnel * 0.45 + viveza * 0.25, 0.0, 1.0));
   col += esp * 0.45;
   col *= 1.0 - 0.65 * length(uv * vec2(0.8, 1.1));            // viñeta más marcada
   gl_FragColor = vec4(col, 1.0);
@@ -86,7 +87,17 @@ void main(){
 `;
 
 // automatico = suelta ondas solas (para la imagen de vista previa, donde no hay cursor)
-export default function FondoTornasol({ automatico = false }: { automatico?: boolean }) {
+// desfase = segundos que se adelanta el líquido (otra forma de las ondas)
+// viveza = cuánto se ve el tornasol (0 = como en el inicio del portafolio)
+export default function FondoTornasol({
+  automatico = false,
+  desfase = 0,
+  viveza = 0,
+}: {
+  automatico?: boolean;
+  desfase?: number;
+  viveza?: number;
+}) {
   const lienzo = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -116,6 +127,7 @@ export default function FondoTornasol({ automatico = false }: { automatico?: boo
     const uT = gl.getUniformLocation(prog, "t");
     const uMouse = gl.getUniformLocation(prog, "mouse");
     const uGotas = gl.getUniformLocation(prog, "gotas");
+    const uViveza = gl.getUniformLocation(prog, "viveza");
 
     const ajustar = () => {
       const escala = Math.min(window.devicePixelRatio, 1.5) * 0.6;
@@ -127,7 +139,7 @@ export default function FondoTornasol({ automatico = false }: { automatico?: boo
     window.addEventListener("resize", ajustar);
 
     const inicio = performance.now();
-    const ahora = () => (performance.now() - inicio) / 1000;
+    const ahora = () => (performance.now() - inicio) / 1000 + desfase;
 
     // Gotas: lista circular de [x, y, momento]
     const gotas = new Float32Array(MAX_GOTAS * 3).fill(-1);
@@ -185,6 +197,7 @@ export default function FondoTornasol({ automatico = false }: { automatico?: boo
       gl.uniform1f(uT, quieto ? 12 : ahora());
       gl.uniform2f(uMouse, actual.x, actual.y);
       gl.uniform3fv(uGotas, gotas);
+      gl.uniform1f(uViveza, viveza);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       cancelAnimationFrame(id);
       if (!quieto && visible) id = requestAnimationFrame(dibujar);
@@ -199,7 +212,7 @@ export default function FondoTornasol({ automatico = false }: { automatico?: boo
       window.removeEventListener("pointerdown", alTocar);
       if (auto) window.clearInterval(auto);
     };
-  }, [automatico]);
+  }, [automatico, desfase, viveza]);
 
   return (
     <canvas
