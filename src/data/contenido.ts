@@ -23,6 +23,7 @@ export const PERFIL = {
   email: "Camilo52w@gmail.com", // ← pon aquí el correo de contacto que quieras mostrar
   linkedin: "https://www.linkedin.com/in/camilo-rf",
   github: "https://github.com/Camilol52",
+  whatsapp: "573508870851", // con indicativo, sin + ni espacios
   // Hojas de vida (PDF en public/cv/). Se regeneran con Cerebro/herramientas/cv.
   cvEs: "/cv/Camilo-Riano-AI-Engineer-CV-ES.pdf",
   cvEn: "/cv/Camilo-Riano-AI-Engineer-CV-EN.pdf",
@@ -112,6 +113,10 @@ export const CONTENIDO = {
       ],
     },
     sonido: { activar: "Activar sonido", desactivar: "Silenciar" },
+    whatsapp: {
+      boton: "Escríbeme",
+      mensaje: "Hola Camilo, vi tu portafolio de AI Engineer y me gustaría hablar contigo.",
+    },
     contacto: {
       titulo: "Hablemos",
       texto: "Busco mi primer rol como AI Engineer. Si tienes un proyecto o una vacante, escríbeme.",
@@ -198,6 +203,10 @@ export const CONTENIDO = {
       ],
     },
     sonido: { activar: "Turn sound on", desactivar: "Mute" },
+    whatsapp: {
+      boton: "Message me",
+      mensaje: "Hi Camilo, I saw your AI Engineer portfolio and would like to talk.",
+    },
     contacto: {
       titulo: "Let's talk",
       texto: "I'm looking for my first AI Engineer role. If you have a project or an opening, reach out.",

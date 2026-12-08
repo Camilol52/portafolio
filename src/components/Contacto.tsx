@@ -6,6 +6,7 @@ import { PERFIL, type Textos } from "@/data/contenido";
 // Solo se muestran los enlaces que tengan valor en PERFIL.
 export default function Contacto({ t }: { t: Textos }) {
   const enlaces = [
+    { nombre: "WhatsApp", url: `https://wa.me/${PERFIL.whatsapp}?text=${encodeURIComponent(t.whatsapp.mensaje)}` },
     { nombre: "Email", url: PERFIL.email && `mailto:${PERFIL.email}` },
     { nombre: "LinkedIn", url: PERFIL.linkedin },
     { nombre: "GitHub", url: PERFIL.github },

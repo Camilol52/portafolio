@@ -7,6 +7,7 @@ import SobreMi from "@/components/SobreMi";
 import Habilidades from "@/components/Habilidades";
 import Formacion from "@/components/Formacion";
 import Contacto from "@/components/Contacto";
+import BotonWhatsApp from "@/components/BotonWhatsApp";
 
 // La carpeta [lang] es una "ruta dinámica": /es y /en usan este mismo archivo.
 // generateStaticParams le dice a Next que genere ambas páginas al compilar.
@@ -36,6 +37,7 @@ export default async function Pagina({ params }: PageProps<"/[lang]">) {
         <Formacion t={t} />
         <Contacto t={t} />
       </main>
+      <BotonWhatsApp t={t} />
     </>
   );
 }
