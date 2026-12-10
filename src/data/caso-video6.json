@@ -1,0 +1,1102 @@
+{
+ "duracion": 49.5,
+ "reglas": {
+  "mejor_toma": {
+   "es": "Se elige la mejor toma por puntaje, no la última; fuera ensayos y la voz de quien guía.",
+   "en": "Best take picked by score, not the last one; rehearsals and the off-camera director removed."
+  },
+  "escena": {
+   "es": "Cada idea abstracta se vuelve una escena con un caso real (anuncios, CRM, pagos).",
+   "en": "Every abstract idea becomes a scene with a real case (ads, CRM, payments)."
+  },
+  "tres_d": {
+   "es": "Palabras clave en 3D cromado, renderizadas con Blender sin ventana.",
+   "en": "Key words in chrome 3D, rendered headless with Blender."
+  },
+  "detras": {
+   "es": "La palabra va DETRÁS de la persona (recorte con IA) para no tapar nunca el rostro.",
+   "en": "The word sits BEHIND the person (AI cut-out) so the face is never covered."
+  },
+  "transicion": {
+   "es": "Las transiciones van encima de todo, cortas y con el pico justo en el corte.",
+   "en": "Transitions sit above everything, short, peaking exactly on the cut."
+  },
+  "emoji": {
+   "es": "Si la voz menciona varios elementos, se muestran varios (lluvia por los costados).",
+   "en": "If the voice mentions several things, several appear (rain along the sides)."
+  },
+  "marcador": {
+   "es": "Títulos palabra por palabra con un marcador que crece detrás.",
+   "en": "Word-by-word titles with a growing highlighter behind them."
+  },
+  "degrade": {
+   "es": "Degradé inferior para que el texto se lea sobre cualquier fondo.",
+   "en": "Bottom gradient so text reads over any background."
+  },
+  "texto": {
+   "es": "Cada palabra entra con movimiento y curva; nunca lineal. Siempre debajo del rostro.",
+   "en": "Every word enters with eased motion, never linear. Always below the face."
+  },
+  "sonido": {
+   "es": "Todo lo que se mueve suena; el mismo sonido no se repite en menos de 0,4 s.",
+   "en": "Everything that moves makes a sound; the same sound never repeats within 0.4 s."
+  },
+  "musica": {
+   "es": "Música a −13 LUFS con limitador; baja sola bajo la voz.",
+   "en": "Music at −13 LUFS with a limiter; ducks under the voice by itself."
+  }
+ },
+ "carriles": {
+  "corte": [
+   {
+    "ini": 0.0,
+    "fin": 4.9,
+    "es": "Gancho",
+    "en": "Hook",
+    "regla": "mejor_toma"
+   },
+   {
+    "ini": 4.9,
+    "fin": 9.033,
+    "es": "Problema",
+    "en": "Problem",
+    "regla": "mejor_toma"
+   },
+   {
+    "ini": 9.033,
+    "fin": 12.733,
+    "es": "Problema",
+    "en": "Problem",
+    "regla": "mejor_toma"
+   },
+   {
+    "ini": 12.733,
+    "fin": 17.133,
+    "es": "Transformación",
+    "en": "Shift",
+    "regla": "mejor_toma"
+   },
+   {
+    "ini": 17.133,
+    "fin": 22.533,
+    "es": "Leads",
+    "en": "Leads",
+    "regla": "mejor_toma"
+   },
+   {
+    "ini": 22.533,
+    "fin": 26.6,
+    "es": "Seguimiento",
+    "en": "Follow-up",
+    "regla": "mejor_toma"
+   },
+   {
+    "ini": 26.6,
+    "fin": 34.0,
+    "es": "Métricas",
+    "en": "Metrics",
+    "regla": "mejor_toma"
+   },
+   {
+    "ini": 34.0,
+    "fin": 39.0,
+    "es": "Instagram",
+    "en": "Instagram",
+    "regla": "mejor_toma"
+   },
+   {
+    "ini": 39.0,
+    "fin": 42.833,
+    "es": "Cobro",
+    "en": "Payment",
+    "regla": "mejor_toma"
+   },
+   {
+    "ini": 42.833,
+    "fin": 49.5,
+    "es": "Llamado",
+    "en": "CTA",
+    "regla": "mejor_toma"
+   }
+  ],
+  "escenas": [
+   {
+    "ini": 0.0,
+    "fin": 4.067,
+    "es": "Gancho",
+    "en": "Hook",
+    "regla": "escena"
+   },
+   {
+    "ini": 6.333,
+    "fin": 12.733,
+    "es": "Problema",
+    "en": "Problem",
+    "regla": "escena"
+   },
+   {
+    "ini": 19.667,
+    "fin": 22.733,
+    "es": "CRM",
+    "en": "CRM",
+    "regla": "escena"
+   },
+   {
+    "ini": 28.3,
+    "fin": 34.2,
+    "es": "Métricas",
+    "en": "Metrics",
+    "regla": "escena"
+   },
+   {
+    "ini": 35.333,
+    "fin": 39.2,
+    "es": "Instagram",
+    "en": "Instagram",
+    "regla": "escena"
+   },
+   {
+    "ini": 40.567,
+    "fin": 43.033,
+    "es": "Pago",
+    "en": "Payment",
+    "regla": "escena"
+   },
+   {
+    "ini": 46.333,
+    "fin": 47.833,
+    "es": "Formulario",
+    "en": "Form",
+    "regla": "escena"
+   }
+  ],
+  "graficos": [
+   {
+    "ini": 1.333,
+    "fin": 4.067,
+    "es": "NO SABES 3D",
+    "en": "NO SABES 3D",
+    "regla": "tres_d"
+   },
+   {
+    "ini": 3.067,
+    "fin": 4.067,
+    "es": "Marcador",
+    "en": "Highlighter",
+    "regla": "marcador"
+   },
+   {
+    "ini": 4.067,
+    "fin": 6.333,
+    "es": "Degradé",
+    "en": "Gradient",
+    "regla": "degrade"
+   },
+   {
+    "ini": 4.433,
+    "fin": 4.867,
+    "es": "Emoji",
+    "en": "Emoji",
+    "regla": "emoji",
+    "n": 10
+   },
+   {
+    "ini": 4.467,
+    "fin": 4.9,
+    "es": "PLATA 3D",
+    "en": "PLATA 3D",
+    "regla": "tres_d"
+   },
+   {
+    "ini": 5.233,
+    "fin": 6.533,
+    "es": "Marcador",
+    "en": "Highlighter",
+    "regla": "marcador"
+   },
+   {
+    "ini": 12.6,
+    "fin": 12.867,
+    "es": "Pixelado",
+    "en": "Pixelate",
+    "regla": "transicion"
+   },
+   {
+    "ini": 12.733,
+    "fin": 19.667,
+    "es": "Degradé",
+    "en": "Gradient",
+    "regla": "degrade"
+   },
+   {
+    "ini": 14.5,
+    "fin": 15.333,
+    "es": "Emoji",
+    "en": "Emoji",
+    "regla": "emoji"
+   },
+   {
+    "ini": 14.5,
+    "fin": 15.333,
+    "es": "VENTAS detrás",
+    "en": "VENTAS behind",
+    "regla": "detras"
+   },
+   {
+    "ini": 16.9,
+    "fin": 17.3,
+    "es": "Emoji",
+    "en": "Emoji",
+    "regla": "emoji"
+   },
+   {
+    "ini": 17.433,
+    "fin": 19.8,
+    "es": "logo Whatsfy 3D",
+    "en": "logo Whatsfy 3D",
+    "regla": "tres_d"
+   },
+   {
+    "ini": 22.733,
+    "fin": 28.3,
+    "es": "Degradé",
+    "en": "Gradient",
+    "regla": "degrade"
+   },
+   {
+    "ini": 24.7,
+    "fin": 26.767,
+    "es": "Emoji",
+    "en": "Emoji",
+    "regla": "emoji",
+    "n": 3
+   },
+   {
+    "ini": 34.067,
+    "fin": 34.333,
+    "es": "Fundido",
+    "en": "Fade",
+    "regla": "transicion"
+   },
+   {
+    "ini": 34.2,
+    "fin": 35.333,
+    "es": "Degradé",
+    "en": "Gradient",
+    "regla": "degrade"
+   },
+   {
+    "ini": 34.6,
+    "fin": 35.533,
+    "es": "Marcador",
+    "en": "Highlighter",
+    "regla": "marcador"
+   },
+   {
+    "ini": 34.633,
+    "fin": 35.533,
+    "es": "logo instagram_ 3D",
+    "en": "logo instagram_ 3D",
+    "regla": "tres_d"
+   },
+   {
+    "ini": 39.2,
+    "fin": 40.567,
+    "es": "Degradé",
+    "en": "Gradient",
+    "regla": "degrade"
+   },
+   {
+    "ini": 39.567,
+    "fin": 40.767,
+    "es": "Marcador",
+    "en": "Highlighter",
+    "regla": "marcador"
+   },
+   {
+    "ini": 39.6,
+    "fin": 40.767,
+    "es": "logo whatsapp_ 3D",
+    "en": "logo whatsapp_ 3D",
+    "regla": "tres_d"
+   },
+   {
+    "ini": 43.033,
+    "fin": 46.333,
+    "es": "Degradé",
+    "en": "Gradient",
+    "regla": "degrade"
+   },
+   {
+    "ini": 43.967,
+    "fin": 45.567,
+    "es": "Marcador",
+    "en": "Highlighter",
+    "regla": "marcador"
+   },
+   {
+    "ini": 45.6,
+    "fin": 46.633,
+    "es": "REGÍSTRATE 3D",
+    "en": "REGÍSTRATE 3D",
+    "regla": "tres_d"
+   },
+   {
+    "ini": 47.833,
+    "fin": 49.5,
+    "es": "5 MIN 3D",
+    "en": "5 MIN 3D",
+    "regla": "tres_d"
+   },
+   {
+    "ini": 47.833,
+    "fin": 49.5,
+    "es": "5 MIN detrás",
+    "en": "5 MIN behind",
+    "regla": "detras"
+   },
+   {
+    "ini": 47.833,
+    "fin": 49.5,
+    "es": "Degradé",
+    "en": "Gradient",
+    "regla": "degrade"
+   },
+   {
+    "ini": 48.433,
+    "fin": 49.5,
+    "es": "Marcador",
+    "en": "Highlighter",
+    "regla": "marcador"
+   }
+  ],
+  "textos": [
+   {
+    "ini": 0.133,
+    "fin": 4.067,
+    "es": "¿Pagas publicidad",
+    "en": "¿Pagas publicidad",
+    "regla": "texto"
+   },
+   {
+    "ini": 0.767,
+    "fin": 4.067,
+    "es": "y",
+    "en": "y",
+    "regla": "texto"
+   },
+   {
+    "ini": 3.167,
+    "fin": 4.067,
+    "es": "qué anuncio vende?",
+    "en": "qué anuncio vende?",
+    "regla": "texto"
+   },
+   {
+    "ini": 4.1,
+    "fin": 4.867,
+    "es": "Estás quemando",
+    "en": "Estás quemando",
+    "regla": "texto"
+   },
+   {
+    "ini": 4.967,
+    "fin": 6.533,
+    "es": "Te escriben por el anuncio",
+    "en": "Te escriben por el anuncio",
+    "regla": "texto"
+   },
+   {
+    "ini": 12.8,
+    "fin": 15.333,
+    "es": "Ahora",
+    "en": "Ahora",
+    "regla": "texto"
+   },
+   {
+    "ini": 13.167,
+    "fin": 15.333,
+    "es": "imagínate",
+    "en": "imagínate",
+    "regla": "texto"
+   },
+   {
+    "ini": 13.7,
+    "fin": 15.333,
+    "es": "saber qué anuncio te trae",
+    "en": "saber qué anuncio te trae",
+    "regla": "texto"
+   },
+   {
+    "ini": 15.367,
+    "fin": 17.3,
+    "es": "Ningún cliente",
+    "en": "Ningún cliente",
+    "regla": "texto"
+   },
+   {
+    "ini": 16.767,
+    "fin": 17.3,
+    "es": "sin respuesta",
+    "en": "sin respuesta",
+    "regla": "texto"
+   },
+   {
+    "ini": 17.367,
+    "fin": 18.067,
+    "es": "En Whatsfy,",
+    "en": "En Whatsfy,",
+    "regla": "texto"
+   },
+   {
+    "ini": 18.0,
+    "fin": 18.933,
+    "es": "los leads de",
+    "en": "los leads de",
+    "regla": "texto"
+   },
+   {
+    "ini": 18.867,
+    "fin": 19.667,
+    "es": "tu formulario entran",
+    "en": "tu formulario entran",
+    "regla": "texto"
+   },
+   {
+    "ini": 22.8,
+    "fin": 26.767,
+    "es": "Si no compran,",
+    "en": "Si no compran,",
+    "regla": "texto"
+   },
+   {
+    "ini": 23.533,
+    "fin": 26.767,
+    "es": "les escribe solo",
+    "en": "les escribe solo",
+    "regla": "texto"
+   },
+   {
+    "ini": 26.867,
+    "fin": 28.5,
+    "es": "Y cuando quiero saber",
+    "en": "Y cuando quiero saber",
+    "regla": "texto"
+   },
+   {
+    "ini": 27.633,
+    "fin": 28.5,
+    "es": "¿cómo voy?",
+    "en": "¿cómo voy?",
+    "regla": "texto"
+   },
+   {
+    "ini": 34.267,
+    "fin": 35.533,
+    "es": "¿Y si vendes por Instagram?",
+    "en": "¿Y si vendes por Instagram?",
+    "regla": "texto"
+   },
+   {
+    "ini": 39.267,
+    "fin": 40.767,
+    "es": "¿Y si cobras por WhatsApp?",
+    "en": "¿Y si cobras por WhatsApp?",
+    "regla": "texto"
+   },
+   {
+    "ini": 43.1,
+    "fin": 45.567,
+    "es": "Que tu publicidad",
+    "en": "Que tu publicidad",
+    "regla": "texto"
+   },
+   {
+    "ini": 44.067,
+    "fin": 45.567,
+    "es": "se vuelva ventas",
+    "en": "se vuelva ventas",
+    "regla": "texto"
+   },
+   {
+    "ini": 47.933,
+    "fin": 49.5,
+    "es": "Te contactamos en",
+    "en": "Te contactamos en",
+    "regla": "texto"
+   },
+   {
+    "ini": 48.533,
+    "fin": 49.5,
+    "es": "menos de 5 min",
+    "en": "menos de 5 min",
+    "regla": "texto"
+   }
+  ],
+  "sonidos": [
+   {
+    "ini": 0.0,
+    "fin": 5.198,
+    "es": "Whoosh",
+    "en": "Whoosh",
+    "regla": "sonido",
+    "n": 4
+   },
+   {
+    "ini": 0.133,
+    "fin": 1.033,
+    "es": "Interfaz",
+    "en": "UI",
+    "regla": "sonido"
+   },
+   {
+    "ini": 0.433,
+    "fin": 1.333,
+    "es": "Monedas",
+    "en": "Coins",
+    "regla": "sonido"
+   },
+   {
+    "ini": 0.433,
+    "fin": 0.92,
+    "es": "Notificación",
+    "en": "Notification",
+    "regla": "sonido"
+   },
+   {
+    "ini": 0.6,
+    "fin": 0.778,
+    "es": "Toque",
+    "en": "Tap",
+    "regla": "sonido",
+    "n": 2
+   },
+   {
+    "ini": 3.067,
+    "fin": 3.467,
+    "es": "Sonido",
+    "en": "Sonido",
+    "regla": "sonido"
+   },
+   {
+    "ini": 4.1,
+    "fin": 5.867,
+    "es": "Interfaz",
+    "en": "UI",
+    "regla": "sonido",
+    "n": 2
+   },
+   {
+    "ini": 4.567,
+    "fin": 5.467,
+    "es": "Monedas",
+    "en": "Coins",
+    "regla": "sonido"
+   },
+   {
+    "ini": 5.233,
+    "fin": 5.599,
+    "es": "Sonido",
+    "en": "Sonido",
+    "regla": "sonido"
+   },
+   {
+    "ini": 6.1,
+    "fin": 7.371,
+    "es": "Whoosh",
+    "en": "Whoosh",
+    "regla": "sonido"
+   },
+   {
+    "ini": 6.333,
+    "fin": 6.77,
+    "es": "Sonido",
+    "en": "Sonido",
+    "regla": "sonido",
+    "n": 2
+   },
+   {
+    "ini": 6.467,
+    "fin": 7.367,
+    "es": "Monedas",
+    "en": "Coins",
+    "regla": "sonido"
+   },
+   {
+    "ini": 7.267,
+    "fin": 7.306,
+    "es": "Toque",
+    "en": "Tap",
+    "regla": "sonido"
+   },
+   {
+    "ini": 7.433,
+    "fin": 8.333,
+    "es": "Interfaz",
+    "en": "UI",
+    "regla": "sonido"
+   },
+   {
+    "ini": 7.967,
+    "fin": 8.29,
+    "es": "Sonido",
+    "en": "Sonido",
+    "regla": "sonido"
+   },
+   {
+    "ini": 8.2,
+    "fin": 10.048,
+    "es": "Whoosh",
+    "en": "Whoosh",
+    "regla": "sonido"
+   },
+   {
+    "ini": 8.333,
+    "fin": 8.411,
+    "es": "Toque",
+    "en": "Tap",
+    "regla": "sonido"
+   },
+   {
+    "ini": 9.7,
+    "fin": 10.311,
+    "es": "Sonido",
+    "en": "Sonido",
+    "regla": "sonido",
+    "n": 2
+   },
+   {
+    "ini": 9.967,
+    "fin": 10.407,
+    "es": "Notificación",
+    "en": "Notification",
+    "regla": "sonido"
+   },
+   {
+    "ini": 10.533,
+    "fin": 10.565,
+    "es": "Toque",
+    "en": "Tap",
+    "regla": "sonido"
+   },
+   {
+    "ini": 10.833,
+    "fin": 11.233,
+    "es": "Sonido",
+    "en": "Sonido",
+    "regla": "sonido"
+   },
+   {
+    "ini": 11.6,
+    "fin": 12.5,
+    "es": "Notificación",
+    "en": "Notification",
+    "regla": "sonido"
+   },
+   {
+    "ini": 11.733,
+    "fin": 12.433,
+    "es": "Sonido",
+    "en": "Sonido",
+    "regla": "sonido"
+   },
+   {
+    "ini": 12.433,
+    "fin": 13.163,
+    "es": "Whoosh",
+    "en": "Whoosh",
+    "regla": "sonido"
+   },
+   {
+    "ini": 14.033,
+    "fin": 14.096,
+    "es": "Toque",
+    "en": "Tap",
+    "regla": "sonido"
+   },
+   {
+    "ini": 14.467,
+    "fin": 15.161,
+    "es": "Whoosh",
+    "en": "Whoosh",
+    "regla": "sonido"
+   },
+   {
+    "ini": 15.367,
+    "fin": 16.267,
+    "es": "Interfaz",
+    "en": "UI",
+    "regla": "sonido"
+   },
+   {
+    "ini": 16.767,
+    "fin": 17.141,
+    "es": "Sonido",
+    "en": "Sonido",
+    "regla": "sonido"
+   },
+   {
+    "ini": 17.433,
+    "fin": 18.333,
+    "es": "Interfaz",
+    "en": "UI",
+    "regla": "sonido"
+   },
+   {
+    "ini": 18.9,
+    "fin": 23.502,
+    "es": "Whoosh",
+    "en": "Whoosh",
+    "regla": "sonido",
+    "n": 3
+   },
+   {
+    "ini": 19.533,
+    "fin": 21.667,
+    "es": "Sonido",
+    "en": "Sonido",
+    "regla": "sonido",
+    "n": 5
+   },
+   {
+    "ini": 19.767,
+    "fin": 20.667,
+    "es": "Interfaz",
+    "en": "UI",
+    "regla": "sonido"
+   },
+   {
+    "ini": 20.033,
+    "fin": 20.633,
+    "es": "Error",
+    "en": "Error",
+    "regla": "sonido"
+   },
+   {
+    "ini": 22.033,
+    "fin": 22.408,
+    "es": "Sonido",
+    "en": "Sonido",
+    "regla": "sonido"
+   },
+   {
+    "ini": 23.533,
+    "fin": 24.233,
+    "es": "Sonido",
+    "en": "Sonido",
+    "regla": "sonido"
+   },
+   {
+    "ini": 24.7,
+    "fin": 25.1,
+    "es": "Sonido",
+    "en": "Sonido",
+    "regla": "sonido"
+   },
+   {
+    "ini": 25.433,
+    "fin": 25.444,
+    "es": "Toque",
+    "en": "Tap",
+    "regla": "sonido"
+   },
+   {
+    "ini": 26.0,
+    "fin": 26.011,
+    "es": "Toque",
+    "en": "Tap",
+    "regla": "sonido"
+   },
+   {
+    "ini": 26.3,
+    "fin": 30.218,
+    "es": "Whoosh",
+    "en": "Whoosh",
+    "regla": "sonido",
+    "n": 3
+   },
+   {
+    "ini": 27.633,
+    "fin": 27.962,
+    "es": "Sonido",
+    "en": "Sonido",
+    "regla": "sonido"
+   },
+   {
+    "ini": 28.267,
+    "fin": 28.967,
+    "es": "Sonido",
+    "en": "Sonido",
+    "regla": "sonido"
+   },
+   {
+    "ini": 28.467,
+    "fin": 29.367,
+    "es": "Notificación",
+    "en": "Notification",
+    "regla": "sonido"
+   },
+   {
+    "ini": 29.033,
+    "fin": 29.096,
+    "es": "Toque",
+    "en": "Tap",
+    "regla": "sonido"
+   },
+   {
+    "ini": 29.3,
+    "fin": 30.032,
+    "es": "Sonido",
+    "en": "Sonido",
+    "regla": "sonido",
+    "n": 2
+   },
+   {
+    "ini": 31.267,
+    "fin": 31.318,
+    "es": "Toque",
+    "en": "Tap",
+    "regla": "sonido"
+   },
+   {
+    "ini": 32.467,
+    "fin": 33.367,
+    "es": "Monedas",
+    "en": "Coins",
+    "regla": "sonido"
+   },
+   {
+    "ini": 32.467,
+    "fin": 36.523,
+    "es": "Whoosh",
+    "en": "Whoosh",
+    "regla": "sonido",
+    "n": 4
+   },
+   {
+    "ini": 34.267,
+    "fin": 35.167,
+    "es": "Notificación",
+    "en": "Notification",
+    "regla": "sonido"
+   },
+   {
+    "ini": 34.6,
+    "fin": 34.725,
+    "es": "Sonido",
+    "en": "Sonido",
+    "regla": "sonido"
+   },
+   {
+    "ini": 35.333,
+    "fin": 35.933,
+    "es": "Sonido",
+    "en": "Sonido",
+    "regla": "sonido",
+    "n": 3
+   },
+   {
+    "ini": 35.5,
+    "fin": 35.942,
+    "es": "Menú",
+    "en": "Menu",
+    "regla": "sonido",
+    "n": 2
+   },
+   {
+    "ini": 35.833,
+    "fin": 36.163,
+    "es": "Toque",
+    "en": "Tap",
+    "regla": "sonido",
+    "n": 4
+   },
+   {
+    "ini": 35.9,
+    "fin": 36.8,
+    "es": "Monedas",
+    "en": "Coins",
+    "regla": "sonido"
+   },
+   {
+    "ini": 36.4,
+    "fin": 36.8,
+    "es": "Sonido",
+    "en": "Sonido",
+    "regla": "sonido"
+   },
+   {
+    "ini": 37.633,
+    "fin": 42.132,
+    "es": "Whoosh",
+    "en": "Whoosh",
+    "regla": "sonido",
+    "n": 6
+   },
+   {
+    "ini": 37.867,
+    "fin": 37.945,
+    "es": "Toque",
+    "en": "Tap",
+    "regla": "sonido"
+   },
+   {
+    "ini": 37.967,
+    "fin": 38.867,
+    "es": "Interfaz",
+    "en": "UI",
+    "regla": "sonido"
+   },
+   {
+    "ini": 38.133,
+    "fin": 38.833,
+    "es": "Sonido",
+    "en": "Sonido",
+    "regla": "sonido"
+   },
+   {
+    "ini": 39.267,
+    "fin": 40.167,
+    "es": "Interfaz",
+    "en": "UI",
+    "regla": "sonido"
+   },
+   {
+    "ini": 39.567,
+    "fin": 39.941,
+    "es": "Sonido",
+    "en": "Sonido",
+    "regla": "sonido"
+   },
+   {
+    "ini": 40.567,
+    "fin": 41.167,
+    "es": "Notificación",
+    "en": "Notification",
+    "regla": "sonido"
+   },
+   {
+    "ini": 40.733,
+    "fin": 41.433,
+    "es": "Sonido",
+    "en": "Sonido",
+    "regla": "sonido"
+   },
+   {
+    "ini": 40.933,
+    "fin": 40.985,
+    "es": "Toque",
+    "en": "Tap",
+    "regla": "sonido"
+   },
+   {
+    "ini": 41.033,
+    "fin": 42.733,
+    "es": "Monedas",
+    "en": "Coins",
+    "regla": "sonido",
+    "n": 2
+   },
+   {
+    "ini": 42.0,
+    "fin": 42.486,
+    "es": "Notificación",
+    "en": "Notification",
+    "regla": "sonido"
+   },
+   {
+    "ini": 42.8,
+    "fin": 44.071,
+    "es": "Whoosh",
+    "en": "Whoosh",
+    "regla": "sonido"
+   },
+   {
+    "ini": 43.1,
+    "fin": 44.0,
+    "es": "Interfaz",
+    "en": "UI",
+    "regla": "sonido"
+   },
+   {
+    "ini": 43.967,
+    "fin": 44.045,
+    "es": "Toque",
+    "en": "Tap",
+    "regla": "sonido"
+   },
+   {
+    "ini": 44.733,
+    "fin": 48.827,
+    "es": "Whoosh",
+    "en": "Whoosh",
+    "regla": "sonido",
+    "n": 5
+   },
+   {
+    "ini": 46.467,
+    "fin": 47.367,
+    "es": "Interfaz",
+    "en": "UI",
+    "regla": "sonido"
+   },
+   {
+    "ini": 46.733,
+    "fin": 47.633,
+    "es": "Notificación",
+    "en": "Notification",
+    "regla": "sonido"
+   },
+   {
+    "ini": 47.4,
+    "fin": 47.8,
+    "es": "Sonido",
+    "en": "Sonido",
+    "regla": "sonido"
+   },
+   {
+    "ini": 47.933,
+    "fin": 48.833,
+    "es": "Interfaz",
+    "en": "UI",
+    "regla": "sonido"
+   },
+   {
+    "ini": 48.433,
+    "fin": 48.833,
+    "es": "Sonido",
+    "en": "Sonido",
+    "regla": "sonido"
+   }
+  ],
+  "musica": [
+   {
+    "ini": 0.0,
+    "fin": 21.333,
+    "es": "Música",
+    "en": "Music",
+    "regla": "musica"
+   },
+   {
+    "ini": 21.333,
+    "fin": 42.667,
+    "es": "Música",
+    "en": "Music",
+    "regla": "musica"
+   },
+   {
+    "ini": 42.667,
+    "fin": 49.5,
+    "es": "Música",
+    "en": "Music",
+    "regla": "musica"
+   }
+  ]
+ },
+ "conteo": {
+  "pistas": 45,
+  "segmentos": 221,
+  "palabras": 62,
+  "sonidos": 109
+ }
+}

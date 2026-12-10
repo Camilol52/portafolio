@@ -1,13 +1,14 @@
 import Seccion from "./Seccion";
 import Revelar from "./Revelar";
 import Boton from "./Boton";
-import type { Textos } from "@/data/contenido";
+import CasoCerebro from "./CasoCerebro";
+import type { Idioma, Textos } from "@/data/contenido";
 
 const TOTAL = 4; // siempre se ven 4 espacios: proyectos reales + "próximamente"
 
 // Los proyectos reales van primero, en tarjeta oscura y a todo el ancho.
 // Las tarjetas entran a escena alternando desde la izquierda y la derecha.
-export default function Proyectos({ t }: { t: Textos }) {
+export default function Proyectos({ t, idioma }: { t: Textos; idioma: Idioma }) {
   const lista = t.proyectos.lista;
   const vacios = Math.max(0, TOTAL - lista.length - 1); // la destacada ocupa 2 espacios
 
@@ -15,8 +16,9 @@ export default function Proyectos({ t }: { t: Textos }) {
     <Seccion id="proyectos" titulo={t.proyectos.titulo}>
       <div className="grid gap-6 sm:grid-cols-2">
         {lista.map((p) => (
-          <Revelar key={p.slug} sonar className="sm:col-span-2">
-            <article className="grid gap-10 rounded-[var(--radio-tarjeta)] bg-black p-8 text-white sm:p-12 lg:grid-cols-[1.4fr_0.6fr] lg:items-center">
+          <Revelar key={p.slug} sonar umbral={0.02} className="min-w-0 sm:col-span-2">
+            <article className="rounded-[var(--radio-tarjeta)] bg-black p-8 text-white sm:p-12">
+              <div className="grid gap-10 lg:grid-cols-[1.4fr_0.6fr] lg:items-center">
               <div>
                 <h3 className="font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">{p.titulo}</h3>
                 <div className="mt-5 max-w-2xl space-y-4 text-lg leading-relaxed text-white/70">
@@ -50,6 +52,9 @@ export default function Proyectos({ t }: { t: Textos }) {
                   <figcaption className="mt-4 text-sm font-medium text-white/70">{p.imagen.pie}</figcaption>
                 </figure>
               )}
+              </div>
+              {/* El caso interactivo va dentro de la misma tarjeta: todo visitante lo ve */}
+              {p.slug === "edicion-automatizada" && <CasoCerebro t={t.caso} idioma={idioma} />}
             </article>
           </Revelar>
         ))}

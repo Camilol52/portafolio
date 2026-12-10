@@ -65,6 +65,52 @@ export const CONTENIDO = {
         },
       ] as Proyecto[],
     },
+    caso: {
+      etiqueta: "Míralo funcionar",
+      titulo: "Un anuncio real, editado por el sistema",
+      bajada: "Publicidad para Whatsfy, un cliente real. Cada texto, sonido, escena 3D y transición la puso el código.",
+      antes: "Crudo",
+      despues: "Editado",
+      cifras: [
+        { valor: 221, sufijo: "", texto: "elementos colocados por código" },
+        { valor: 109, sufijo: "", texto: "sonidos sincronizados" },
+        { valor: 62, sufijo: "", texto: "palabras animadas" },
+        { valor: 3, sufijo: "×", texto: "más rápido que editar a mano" },
+      ],
+      modos: {
+        titulo: "Dos motores, un mismo cerebro",
+        ayuda: "Mismo crudo, mismas reglas. Cambia el motor y mira la diferencia.",
+        filas: ["Quién decide", "Armado", "Licencias", "Costo", "Calidad"],
+        pro: {
+          nombre: "Modo Pro",
+          lema: "Claude Code + CapCut",
+          valores: ["Agente de IA (Claude)", "Proyecto de CapCut escrito por código", "Claude y CapCut", "Suscripciones", "Máxima"],
+          nota: "El agente lee todas las reglas acumuladas y arma el proyecto completo. Yo solo doy el toque final.",
+        },
+        local: {
+          nombre: "Modo Local",
+          lema: "Riaño Studio · Ollama + Qwen 2.5 7B",
+          valores: ["Modelo pequeño en la GPU", "Motor de render propio (Python + FFmpeg)", "Ninguna", "$0", "Menor, pero edita sola"],
+          nota: "Un modelo de 7B no edita bien solo. Por eso solo llena un plan JSON con esquema fijo, y las reglas y el validador hacen el resto. Corre sin internet, en una app de escritorio que se instala con un clic.",
+        },
+      },
+      linea: {
+        titulo: "Cada capa tiene una razón",
+        ayuda: "Toca o pasa el mouse por cualquier bloque para ver la regla que lo puso ahí.",
+        ahora: "Regla",
+        carriles: { corte: "Corte", escenas: "Escenas", graficos: "Gráficos", textos: "Textos", sonidos: "Sonidos", musica: "Música" },
+      },
+      pipeline: {
+        titulo: "Del crudo al video final",
+        pasos: [
+          { nombre: "Transcribir", corto: "Whisper, palabra por palabra", detalle: "Transcribe por islas de voz para que ninguna palabra quede estirada y cada corte caiga en un silencio real." },
+          { nombre: "Elegir tomas", corto: "La mejor, no la última", detalle: "Detecta la voz de quien guía fuera de cámara (voz sin boca en movimiento), descarta ensayos y elige la mejor toma por puntaje. Coincide con mi corte manual con ±0,2 s de diferencia." },
+          { nombre: "Planear", corto: "El LLM escribe un plan JSON", detalle: "El modelo convierte el guion en un plan con escenas, textos, emojis y sonidos, siempre dentro de un esquema fijo." },
+          { nombre: "Validar", corto: "Reglas que nunca se rompen", detalle: "Nunca tapar el rostro, lista cerrada de emojis y reglas de \"siempre\" y \"nunca\" aprendidas de cada feedback. Cada corrección mía se volvió una regla y una revisión automática." },
+          { nombre: "Renderizar", corto: "Motor propio por código", detalle: "Curvas de animación, sombras, 3D con Blender, recortes de persona con rembg y audio nivelado a −13 LUFS. Sale un .mp4 listo para publicar." },
+        ],
+      },
+    },
     sobreMi: {
       titulo: "Sobre mí",
       texto: [
@@ -156,6 +202,52 @@ export const CONTENIDO = {
           },
         },
       ] as Proyecto[],
+    },
+    caso: {
+      etiqueta: "See it work",
+      titulo: "A real ad, edited by the system",
+      bajada: "An ad for Whatsfy, a real client. Every caption, sound, 3D scene and transition was placed by code.",
+      antes: "Raw",
+      despues: "Edited",
+      cifras: [
+        { valor: 221, sufijo: "", texto: "elements placed by code" },
+        { valor: 109, sufijo: "", texto: "synced sound effects" },
+        { valor: 62, sufijo: "", texto: "animated words" },
+        { valor: 3, sufijo: "×", texto: "faster than editing by hand" },
+      ],
+      modos: {
+        titulo: "Two engines, one brain",
+        ayuda: "Same footage, same rules. Switch the engine and see the difference.",
+        filas: ["Who decides", "Assembly", "Licenses", "Cost", "Quality"],
+        pro: {
+          nombre: "Pro mode",
+          lema: "Claude Code + CapCut",
+          valores: ["AI agent (Claude)", "CapCut project written by code", "Claude and CapCut", "Subscriptions", "Highest"],
+          nota: "The agent reads every accumulated rule and builds the full project. I only add the final touch.",
+        },
+        local: {
+          nombre: "Local mode",
+          lema: "Riaño Studio · Ollama + Qwen 2.5 7B",
+          valores: ["Small model on the GPU", "Custom render engine (Python + FFmpeg)", "None", "$0", "Lower, but fully autonomous"],
+          nota: "A 7B model can't edit well on its own. So it only fills a JSON plan with a fixed schema, and the rules and validator do the rest. It runs offline, in a desktop app with one-click install.",
+        },
+      },
+      linea: {
+        titulo: "Every layer has a reason",
+        ayuda: "Tap or hover any block to see the rule that put it there.",
+        ahora: "Rule",
+        carriles: { corte: "Cut", escenas: "Scenes", graficos: "Graphics", textos: "Captions", sonidos: "Sounds", musica: "Music" },
+      },
+      pipeline: {
+        titulo: "From raw footage to final video",
+        pasos: [
+          { nombre: "Transcribe", corto: "Whisper, word by word", detalle: "Transcribes by voice islands so no word gets stretched and every cut lands on real silence." },
+          { nombre: "Pick takes", corto: "The best one, not the last", detalle: "Detects the off-camera director's voice (voice with no moving mouth), drops rehearsals and picks the best take by score. Matches my manual cut within ±0.2 s." },
+          { nombre: "Plan", corto: "The LLM writes a JSON plan", detalle: "The model turns the script into a plan of scenes, captions, emojis and sounds, always inside a fixed schema." },
+          { nombre: "Validate", corto: "Rules that never break", detalle: "Never cover the face, a closed emoji list, and \"always\" and \"never\" rules learned from every round of feedback. Each correction became a rule and an automated check." },
+          { nombre: "Render", corto: "Custom engine, all code", detalle: "Easing curves, shadows, 3D with Blender, person cut-outs with rembg and audio leveled to −13 LUFS. Out comes an .mp4 ready to publish." },
+        ],
+      },
     },
     sobreMi: {
       titulo: "About",

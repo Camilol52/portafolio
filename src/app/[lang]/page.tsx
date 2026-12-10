@@ -31,7 +31,7 @@ export default async function Pagina({ params }: PageProps<"/[lang]">) {
       {/* overflow-x-clip: lo que entra desde los lados no ensancha la página en celular */}
       <main className="overflow-x-clip">
         <Hero t={t} idioma={idioma} />
-        <Proyectos t={t} />
+        <Proyectos t={t} idioma={idioma} />
         <SobreMi t={t} />
         <Habilidades t={t} />
         <Formacion t={t} />
