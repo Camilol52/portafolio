@@ -227,6 +227,20 @@ export default function CasoCerebro({ t, idioma }: { t: Textos["caso"]; idioma: 
                       <dd className="font-medium">{m.valores[i]}</dd>
                     </div>
                   ))}
+                  {/* Fila técnica: para quien selecciona perfiles técnicos (qué modelo, qué formato, qué valida) */}
+                  <div className="py-4">
+                    <dt className="text-white/50">{t.modos.tecnico}</dt>
+                    <dd className="mt-3">
+                      <ol className="space-y-2.5">
+                        {m.tecnico.map((paso, i) => (
+                          <li key={i} className="grid grid-cols-[28px_1fr] gap-2 text-[15px] leading-snug text-white/80">
+                            <span className="font-mono text-xs leading-5 text-white/40">0{i + 1}</span>
+                            <span>{paso}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    </dd>
+                  </div>
                 </dl>
                 <p className="mt-5 leading-relaxed text-white/70">{m.nota}</p>
               </div>
