@@ -80,6 +80,7 @@ export default function CasoCerebro({ t, idioma }: { t: Textos["caso"]; idioma: 
   const [tiempo, setTiempo] = useState(0);
   const [foco, setFoco] = useState<Item | null>(null);
   const [paso, setPaso] = useState(0);
+  const [verTecnico, setVerTecnico] = useState(false);
   const video = useRef<HTMLVideoElement>(null);
   const cabezal = useRef<HTMLDivElement>(null);
 
@@ -227,21 +228,46 @@ export default function CasoCerebro({ t, idioma }: { t: Textos["caso"]; idioma: 
                       <dd className="font-medium">{m.valores[i]}</dd>
                     </div>
                   ))}
-                  {/* Fila técnica: para quien selecciona perfiles técnicos (qué modelo, qué formato, qué valida) */}
-                  <div className="py-4">
-                    <dt className="text-white/50">{t.modos.tecnico}</dt>
-                    <dd className="mt-3">
-                      <ol className="space-y-2.5">
-                        {m.tecnico.map((paso, i) => (
-                          <li key={i} className="grid grid-cols-[28px_1fr] gap-2 text-[15px] leading-snug text-white/80">
-                            <span className="font-mono text-xs leading-5 text-white/40">0{i + 1}</span>
-                            <span>{paso}</span>
-                          </li>
-                        ))}
-                      </ol>
-                    </dd>
-                  </div>
                 </dl>
+                {/* «Cómo funciona»: botón tornasol que despliega los pasos técnicos (para quien quiere el detalle) */}
+                <button
+                  type="button"
+                  aria-expanded={verTecnico}
+                  onClick={() => {
+                    clic();
+                    setVerTecnico((v) => !v);
+                  }}
+                  className="boton-tornasol mt-5 inline-flex items-center gap-2 rounded-full px-6 py-3 text-[15px] font-semibold"
+                >
+                  <span className="texto-tornasol color-pleno">{t.modos.tecnico}</span>
+                  <svg
+                    viewBox="0 0 16 16"
+                    className={`h-3.5 w-3.5 text-white/70 transition-transform duration-300 ${verTecnico ? "rotate-180" : ""}`}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    aria-hidden
+                  >
+                    <path d="M4 6l4 4 4-4" />
+                  </svg>
+                </button>
+                <div
+                  className={`grid transition-[grid-template-rows,opacity] duration-500 ease-out ${
+                    verTecnico ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <ol className="space-y-2.5 overflow-hidden" key={motor}>
+                    {m.tecnico.map((pasoT, i) => (
+                      <li
+                        key={i}
+                        className={`grid grid-cols-[28px_1fr] gap-2 text-[15px] leading-snug text-white/80 ${i === 0 ? "pt-4" : ""}`}
+                      >
+                        <span className="font-mono text-xs leading-5 text-white/40">0{i + 1}</span>
+                        <span>{pasoT}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
                 <p className="mt-5 leading-relaxed text-white/70">{m.nota}</p>
               </div>
           </div>
