@@ -1,0 +1,150 @@
+{
+  "es-pc": {
+    "duracion": 69.17,
+    "capitulos": [
+      {
+        "id": "datos",
+        "t": 0.27
+      },
+      {
+        "id": "resumen",
+        "t": 8.5
+      },
+      {
+        "id": "facturas",
+        "t": 15.73
+      },
+      {
+        "id": "planeacion",
+        "t": 24.13
+      },
+      {
+        "id": "aprobaciones",
+        "t": 32.5
+      },
+      {
+        "id": "contratos",
+        "t": 38.83
+      },
+      {
+        "id": "copiloto",
+        "t": 49.7
+      },
+      {
+        "id": "reportes",
+        "t": 58.73
+      }
+    ]
+  },
+  "es-cel": {
+    "duracion": 79.97,
+    "capitulos": [
+      {
+        "id": "datos",
+        "t": 0.27
+      },
+      {
+        "id": "resumen",
+        "t": 8.3
+      },
+      {
+        "id": "facturas",
+        "t": 17.3
+      },
+      {
+        "id": "planeacion",
+        "t": 27.37
+      },
+      {
+        "id": "aprobaciones",
+        "t": 36.83
+      },
+      {
+        "id": "contratos",
+        "t": 45.1
+      },
+      {
+        "id": "copiloto",
+        "t": 58.47
+      },
+      {
+        "id": "reportes",
+        "t": 69.7
+      }
+    ]
+  },
+  "en-pc": {
+    "duracion": 68.7,
+    "capitulos": [
+      {
+        "id": "datos",
+        "t": 0.27
+      },
+      {
+        "id": "resumen",
+        "t": 8.63
+      },
+      {
+        "id": "facturas",
+        "t": 15.9
+      },
+      {
+        "id": "planeacion",
+        "t": 24.2
+      },
+      {
+        "id": "aprobaciones",
+        "t": 32.6
+      },
+      {
+        "id": "contratos",
+        "t": 38.97
+      },
+      {
+        "id": "copiloto",
+        "t": 49.67
+      },
+      {
+        "id": "reportes",
+        "t": 58.4
+      }
+    ]
+  },
+  "en-cel": {
+    "duracion": 79.13,
+    "capitulos": [
+      {
+        "id": "datos",
+        "t": 0.27
+      },
+      {
+        "id": "resumen",
+        "t": 8.17
+      },
+      {
+        "id": "facturas",
+        "t": 17.17
+      },
+      {
+        "id": "planeacion",
+        "t": 27.2
+      },
+      {
+        "id": "aprobaciones",
+        "t": 36.6
+      },
+      {
+        "id": "contratos",
+        "t": 44.8
+      },
+      {
+        "id": "copiloto",
+        "t": 58.03
+      },
+      {
+        "id": "reportes",
+        "t": 68.9
+      }
+    ]
+  }
+}

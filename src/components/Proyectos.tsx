@@ -21,7 +21,7 @@ export default function Proyectos({ t, idioma }: { t: Textos; idioma: Idioma }) 
           <Revelar key={p.slug} sonar umbral={0.02} className="min-w-0 sm:col-span-2">
             <article className="rounded-[var(--radio-tarjeta)] bg-black p-8 text-white sm:p-12">
               {/* Primero qué es, sin rodeos; después la historia y la herramienta */}
-              <h3 className="font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">{p.titulo}</h3>
+              <h3 className="texto-tornasol font-display pb-1 text-3xl font-bold tracking-[-0.03em] sm:text-5xl sm:leading-[1.08]">{p.titulo}</h3>
               <QueEs t={p.que} />
               <div className={`mt-10 grid gap-10 sm:mt-12 ${p.imagen ? "lg:grid-cols-[1.4fr_0.6fr] lg:items-center" : ""}`}>
               <div>
