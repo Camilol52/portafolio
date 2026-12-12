@@ -7,9 +7,13 @@
 export const IDIOMAS = ["es", "en"] as const;
 export type Idioma = (typeof IDIOMAS)[number];
 
+// Qué es el proyecto, dicho sin rodeos. Es lo primero que se lee en la tarjeta.
+export type QueEs = { frase: string; pasos: { nombre: string; texto: string }[] };
+
 export type Proyecto = {
   slug: string; // nombre corto para la URL: /es/proyectos/<slug>
   titulo: string;
+  que: QueEs;
   resumen: string[]; // uno o varios párrafos
   tecnologias: string[];
   demo?: string; // link a la demo en vivo (opcional)
@@ -52,6 +56,14 @@ export const CONTENIDO = {
         {
           slug: "edicion-automatizada",
           titulo: "Edición de video automatizada con IA",
+          que: {
+            frase: "Es un sistema que crea y edita videos por su cuenta. Recibe las grabaciones sin editar y entrega el Reel o el anuncio terminado.",
+            pasos: [
+              { nombre: "Le das", texto: "Los clips crudos y, si lo tienes, el guion." },
+              { nombre: "Él hace", texto: "Elige las tomas, corta, y pone textos, gráficos, 3D, sonidos y música." },
+              { nombre: "Recibes", texto: "Un video vertical listo para publicar." },
+            ],
+          },
           resumen: [
             "Como Filmmaker Team Lead dirigí un equipo de 5 filmmakers y 3 estudios en las campañas y lanzamientos de un ecosistema que alcanzó el reconocimiento Hotmart Black Sun. Escalar ese volumen de contenido y publicidad me mostró dónde se perdía el tiempo: cortar, buscar tomas, sonorizar y repetir cada versión.",
             "De ahí nació este sistema en Python. Transcribe con Whisper, detecta quién habla, corta sin partir palabras, recorta personas con IA, genera elementos 3D y renderiza el video completo por código. Hoy un Reel que tomaba 3 horas sale en una, y ya está validado en producción con un cliente real.",
@@ -62,6 +74,23 @@ export const CONTENIDO = {
             alt: "Camilo Riaño recibiendo el reconocimiento Hotmart Black Sun",
             pie: "Reconocimiento Hotmart Black Sun · +5M USD en ventas",
           },
+        },
+        {
+          slug: "riano-intelligence",
+          titulo: "Riaño Intelligence: copiloto de compras con IA",
+          que: {
+            frase: "Es un asistente de IA para el área de compras de una empresa. Revisa las facturas antes de pagarlas, avisa qué se va a agotar y responde preguntas sobre ventas y contratos.",
+            pasos: [
+              { nombre: "Le das", texto: "Tus ventas en Excel, y tus facturas y contratos en PDF." },
+              { nombre: "Él hace", texto: "Busca cobros errados, pronostica la demanda y lee los contratos." },
+              { nombre: "Recibes", texto: "Respuestas con su fuente, órdenes de compra por aprobar y reportes en PDF o Excel." },
+            ],
+          },
+          resumen: [
+            "Lo construí para un problema común: la información de compras vive repartida entre hojas de cálculo, PDF y contratos, y nadie alcanza a cruzarla toda. Una factura cobrada dos veces pasa sin que nadie la vea.",
+            "Funciona en el computador de la empresa, con un modelo de lenguaje local. Los datos no salen de ahí y no hay que pagar por cada consulta.",
+          ],
+          tecnologias: ["Python", "FastAPI", "Ollama", "Qwen 3.5 9B", "RAG", "PostgreSQL + pgvector", "Agentes", "Next.js", "TypeScript"],
         },
       ] as Proyecto[],
     },
@@ -125,6 +154,32 @@ export const CONTENIDO = {
           { nombre: "Renderizar", corto: "Motor propio por código", detalle: "Curvas de animación, sombras, 3D con Blender, recortes de persona con rembg y audio nivelado a −13 LUFS. Sale un .mp4 listo para publicar." },
         ],
       },
+    },
+    riano: {
+      titulo: "Recórrela por dentro",
+      bajada: "Capturas reales de la app. La tienda de café y la empresa de las facturas son inventadas.",
+      vistas: [
+        { id: "resumen", nombre: "Tu empresa", texto: "Subes un Excel con tus ventas y en segundos ves cuánto vendiste, cuánto ganaste y qué está por agotarse.", alt: "Pantalla de resumen con ventas, ganancia bruta, margen y una gráfica por mes" },
+        { id: "facturas", nombre: "Facturas", texto: "Compara cada factura con lo que se pidió y lo que llegó. Si algo no cuadra, dice qué es y cuánto dinero está en juego.", alt: "Lista de facturas con problemas: duplicadas, impuestos errados y el dinero en riesgo" },
+        { id: "copiloto", nombre: "Copiloto", texto: "Le preguntas con tus palabras. Busca en los datos, responde y deja ver los pasos que siguió.", alt: "Chat donde el copiloto responde qué productos se pueden agotar" },
+        { id: "contratos", nombre: "Contratos", texto: "Subes un contrato en PDF y le preguntas. Cita la cláusula, y si la respuesta no está, lo dice.", alt: "Pregunta sobre cómo terminar un contrato de arriendo, respondida con la cláusula citada" },
+      ],
+      cifras: [
+        { valor: 51, prefijo: "", sufijo: "/51", texto: "errores sembrados en 302 facturas de prueba, todos detectados" },
+        { valor: 17, prefijo: "", sufijo: "/17", texto: "pruebas del copiloto superadas, 4 de ellas de seguridad" },
+        { valor: 42, prefijo: "", sufijo: " %", texto: "menos error al pronosticar ventas que repetir la semana anterior" },
+        { valor: 0, prefijo: "$", sufijo: "", texto: "por consulta: el modelo corre en el propio equipo" },
+      ],
+      como: {
+        titulo: "Cómo evito que la IA invente",
+        puntos: [
+          { nombre: "La IA no calcula", texto: "Las cifras salen de SQL y de código. El modelo entiende la pregunta, escoge la herramienta y redacta." },
+          { nombre: "Cada número se revisa", texto: "Un verificador comprueba que la cifra exista en los datos. Si no aparece, la respuesta vuelve a hacerse o sale marcada." },
+          { nombre: "Una persona aprueba", texto: "Prepara borradores de órdenes, pero nunca aprueba, paga ni borra. El servidor aplica los límites por cargo." },
+          { nombre: "Un documento no da órdenes", texto: "Escondí instrucciones falsas en 12 facturas para engañarla. Al principio 3 pasaron. Cerré ese hueco y ahora no pasa ninguna." },
+        ],
+      },
+      nota: "Resultados medidos con datos de prueba. La app se instala en el computador de quien la usa, por eso aquí se muestra en capturas. Si quieres verla en vivo, escríbeme.",
     },
     sobreMi: {
       titulo: "Sobre mí",
@@ -205,6 +260,14 @@ export const CONTENIDO = {
         {
           slug: "edicion-automatizada",
           titulo: "AI-automated video editing",
+          que: {
+            frase: "It's a system that creates and edits videos on its own. It takes raw footage and delivers the finished Reel or ad.",
+            pasos: [
+              { nombre: "You give it", texto: "The raw clips and, if you have one, the script." },
+              { nombre: "It does", texto: "Picks the takes, cuts, and adds captions, graphics, 3D, sounds and music." },
+              { nombre: "You get", texto: "A vertical video, ready to publish." },
+            ],
+          },
           resumen: [
             "As Filmmaker Team Lead I ran a team of 5 filmmakers and 3 studios on the campaigns and launches of an ecosystem that earned the Hotmart Black Sun award. Scaling that volume of content and ads showed me where the time went: cutting, finding shots, sound design and redoing every version.",
             "That's where this Python system came from. It transcribes with Whisper, detects who is speaking, cuts without splitting words, segments people with AI, generates 3D elements and renders the whole video from code. A Reel that took 3 hours now takes one, and it's validated in production with a real client.",
@@ -215,6 +278,23 @@ export const CONTENIDO = {
             alt: "Camilo Riaño receiving the Hotmart Black Sun award",
             pie: "Hotmart Black Sun award · $5M+ USD in sales",
           },
+        },
+        {
+          slug: "riano-intelligence",
+          titulo: "Riaño Intelligence: an AI purchasing copilot",
+          que: {
+            frase: "It's an AI assistant for a company's purchasing team. It checks invoices before they're paid, warns what is about to run out and answers questions about sales and contracts.",
+            pasos: [
+              { nombre: "You give it", texto: "Your sales in Excel, and your invoices and contracts as PDFs." },
+              { nombre: "It does", texto: "Finds wrong charges, forecasts demand and reads the contracts." },
+              { nombre: "You get", texto: "Answers with their source, purchase orders to approve and reports in PDF or Excel." },
+            ],
+          },
+          resumen: [
+            "I built it for a common problem: purchasing data is scattered across spreadsheets, PDFs and contracts, and nobody has time to cross-check it all. An invoice charged twice goes through without anyone noticing.",
+            "It runs on the company's own computer with a local language model. The data never leaves it and there is no cost per question.",
+          ],
+          tecnologias: ["Python", "FastAPI", "Ollama", "Qwen 3.5 9B", "RAG", "PostgreSQL + pgvector", "Agents", "Next.js", "TypeScript"],
         },
       ] as Proyecto[],
     },
@@ -278,6 +358,32 @@ export const CONTENIDO = {
           { nombre: "Render", corto: "Custom engine, all code", detalle: "Easing curves, shadows, 3D with Blender, person cut-outs with rembg and audio leveled to −13 LUFS. Out comes an .mp4 ready to publish." },
         ],
       },
+    },
+    riano: {
+      titulo: "Take a look inside",
+      bajada: "Real screenshots of the app. The coffee shop and the company behind the invoices are invented.",
+      vistas: [
+        { id: "resumen", nombre: "Your company", texto: "Upload an Excel file with your sales and in seconds you see how much you sold, how much you earned and what is about to run out.", alt: "Overview screen with sales, gross profit, margin and a monthly chart" },
+        { id: "facturas", nombre: "Invoices", texto: "It compares every invoice with what was ordered and what arrived. If something doesn't match, it says what and how much money is at stake.", alt: "List of invoices with problems: duplicates, wrong taxes and the money at risk" },
+        { id: "copiloto", nombre: "Copilot", texto: "Ask in your own words. It looks in the data, answers and lets you see the steps it took.", alt: "Chat where the copilot answers which products may run out" },
+        { id: "contratos", nombre: "Contracts", texto: "Upload a contract as a PDF and ask about it. It cites the clause, and if the answer isn't there, it says so.", alt: "Question about ending a lease, answered with the cited clause" },
+      ],
+      cifras: [
+        { valor: 51, prefijo: "", sufijo: "/51", texto: "errors planted in 302 test invoices, all of them caught" },
+        { valor: 17, prefijo: "", sufijo: "/17", texto: "copilot tests passed, 4 of them about safety" },
+        { valor: 42, prefijo: "", sufijo: "%", texto: "less error forecasting sales than repeating last week" },
+        { valor: 0, prefijo: "$", sufijo: "", texto: "per question: the model runs on the computer itself" },
+      ],
+      como: {
+        titulo: "How I keep the AI from making things up",
+        puntos: [
+          { nombre: "The AI doesn't do the math", texto: "Figures come from SQL and code. The model understands the question, picks the tool and writes the answer." },
+          { nombre: "Every number is checked", texto: "A verifier confirms the figure exists in the data. If it doesn't, the answer is redone or shown with a warning." },
+          { nombre: "A person approves", texto: "It drafts purchase orders but never approves, pays or deletes. The server enforces limits by role." },
+          { nombre: "Documents can't give orders", texto: "I hid fake instructions in 12 invoices to trick it. At first 3 got through. I closed that gap and now none of them do." },
+        ],
+      },
+      nota: "Results measured on test data. The app is installed on the user's computer, which is why it's shown here in screenshots. If you'd like to see it live, message me.",
     },
     sobreMi: {
       titulo: "About",

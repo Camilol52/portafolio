@@ -2,15 +2,17 @@ import Seccion from "./Seccion";
 import Revelar from "./Revelar";
 import Boton from "./Boton";
 import CasoCerebro from "./CasoCerebro";
+import CasoRiano from "./CasoRiano";
+import QueEs from "./QueEs";
 import type { Idioma, Textos } from "@/data/contenido";
 
-const TOTAL = 4; // siempre se ven 4 espacios: proyectos reales + "próximamente"
+const TOTAL = 4; // los reales van a todo el ancho; los que faltan hasta 4 salen como "próximamente"
 
 // Los proyectos reales van primero, en tarjeta oscura y a todo el ancho.
 // Las tarjetas entran a escena alternando desde la izquierda y la derecha.
 export default function Proyectos({ t, idioma }: { t: Textos; idioma: Idioma }) {
   const lista = t.proyectos.lista;
-  const vacios = Math.max(0, TOTAL - lista.length - 1); // la destacada ocupa 2 espacios
+  const vacios = Math.max(0, TOTAL - lista.length);
 
   return (
     <Seccion id="proyectos" titulo={t.proyectos.titulo}>
@@ -18,10 +20,12 @@ export default function Proyectos({ t, idioma }: { t: Textos; idioma: Idioma }) 
         {lista.map((p) => (
           <Revelar key={p.slug} sonar umbral={0.02} className="min-w-0 sm:col-span-2">
             <article className="rounded-[var(--radio-tarjeta)] bg-black p-8 text-white sm:p-12">
-              <div className="grid gap-10 lg:grid-cols-[1.4fr_0.6fr] lg:items-center">
+              {/* Primero qué es, sin rodeos; después la historia y la herramienta */}
+              <h3 className="font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">{p.titulo}</h3>
+              <QueEs t={p.que} />
+              <div className={`mt-10 grid gap-10 sm:mt-12 ${p.imagen ? "lg:grid-cols-[1.4fr_0.6fr] lg:items-center" : ""}`}>
               <div>
-                <h3 className="font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">{p.titulo}</h3>
-                <div className="mt-5 max-w-2xl space-y-4 text-lg leading-relaxed text-white/70">
+                <div className="max-w-2xl space-y-4 text-lg leading-relaxed text-white/70">
                   {p.resumen.map((parrafo, i) => (
                     <p key={i}>{parrafo}</p>
                   ))}
@@ -55,6 +59,7 @@ export default function Proyectos({ t, idioma }: { t: Textos; idioma: Idioma }) 
               </div>
               {/* El caso interactivo va dentro de la misma tarjeta: todo visitante lo ve */}
               {p.slug === "edicion-automatizada" && <CasoCerebro t={t.caso} idioma={idioma} />}
+              {p.slug === "riano-intelligence" && <CasoRiano t={t.riano} idioma={idioma} />}
             </article>
           </Revelar>
         ))}
