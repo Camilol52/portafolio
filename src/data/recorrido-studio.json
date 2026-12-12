@@ -1,0 +1,13 @@
+{
+  "duracion": 153.53,
+  "capitulos": [
+    { "id": "subir", "t": 0 },
+    { "id": "resultado", "t": 30.6 },
+    { "id": "estilos", "t": 40.7 },
+    { "id": "comparar", "t": 72.87 },
+    { "id": "chat", "t": 76.97 },
+    { "id": "cine", "t": 96.7 },
+    { "id": "formatos", "t": 129.43 },
+    { "id": "biblioteca", "t": 134.63 }
+  ]
+}

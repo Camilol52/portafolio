@@ -11,13 +11,16 @@
 //    se encienden mientras el video avanza; cada bloque dice qué
 //    regla del sistema lo puso ahí.
 // 5. Pipeline en 5 pasos con detalle desplegable.
+// 6. Recorrido en video por la app de escritorio (Riaño Studio).
 // ─────────────────────────────────────────────────────────────
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "motion/react";
 import Cifra from "./Cifra";
+import Recorrido from "./Recorrido";
 import { clic } from "@/lib/sonido";
 import type { Idioma, Textos } from "@/data/contenido";
 import datos from "@/data/caso-video6.json";
+import recorrido from "@/data/recorrido-studio.json";
 
 type Item = { ini: number; fin: number; es: string; en: string; regla: string; n?: number };
 type Carril = keyof typeof datos.carriles;
@@ -374,6 +377,21 @@ export default function CasoCerebro({ t, idioma }: { t: Textos["caso"]; idioma: 
           >
             {t.pipeline.pasos[paso].detalle}
           </p>
+      </div>
+
+      {/* ── La app por dentro ── (el README de GitHub enlaza a #studio) */}
+      <div id="studio" className="mt-16 scroll-mt-40">
+        <h5 className="font-display text-xl font-bold tracking-[-0.02em]">{t.app.titulo}</h5>
+        <p className="mt-2 max-w-2xl text-white/60">{t.app.bajada}</p>
+        <Recorrido
+          src="/studio/recorrido.mp4"
+          poster="/studio/recorrido.webp"
+          forma="aspect-[8/5]"
+          lista={recorrido.capitulos}
+          duracion={recorrido.duracion}
+          vistas={t.app.vistas}
+          textos={t.app.video}
+        />
       </div>
     </div>
   );
