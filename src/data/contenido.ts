@@ -49,7 +49,6 @@ export const CONTENIDO = {
     },
     proyectos: {
       titulo: "Proyectos",
-      vacio: "Próximamente: casos de estudio con código, demo y resultados.",
       verDemo: "Demo",
       verCodigo: "Código",
       lista: [
@@ -278,22 +277,45 @@ export const CONTENIDO = {
     },
     habilidades: {
       titulo: "Habilidades",
+      usado: "Aplicado en",
+      principal: {
+        nombre: "IA aplicada",
+        frase: "Conecto modelos de lenguaje con datos y herramientas reales, y mido si responden bien.",
+        areas: [
+          { nombre: "Modelos y agentes", items: ["APIs de LLM (Claude, OpenAI)", "Modelos locales (Ollama, Qwen)", "Agentes con herramientas", "Prompt engineering", "Salidas estructuradas (JSON Schema)"] },
+          { nombre: "RAG y búsqueda", items: ["Embeddings (bge-m3)", "Búsqueda híbrida", "pgvector", "Respuestas con fuente"] },
+          { nombre: "Calidad y seguridad", items: ["Evaluaciones (evals)", "Guardrails", "Verificación de cifras", "Aprobación humana"] },
+          { nombre: "Voz, imagen y video", items: ["Transcripción (Whisper)", "Segmentación (SAM, rembg)", "Voz con IA (ElevenLabs)", "Video generativo (Kling, Veo, Higgsfield)"] },
+        ],
+        usos: [
+          { texto: "Riaño Intelligence", href: "#riano-intelligence" },
+          { texto: "Edición automatizada", href: "#edicion-automatizada" },
+        ],
+      },
       grupos: [
         {
-          nombre: "IA",
-          items: ["APIs de LLM (Claude, OpenAI)", "Agentes y RAG", "Prompt engineering", "Video generativo (Kling, Veo, Higgsfield)", "Voz con IA (ElevenLabs)", "Transcripción (Whisper)", "Segmentación de imagen (SAM, rembg)"],
+          icono: "datos",
+          nombre: "Backend y datos",
+          frase: "La base que hace confiable a la IA.",
+          items: ["Python", "FastAPI", "SQL y PostgreSQL", "pandas", "Pronóstico de demanda", "Lectura de PDF, XML y Excel", "Pruebas con pytest"],
         },
         {
-          nombre: "Ingeniería",
-          items: ["Python", "TypeScript", "React / Next.js", "HTML, CSS y JavaScript", "Git y GitHub", "Automatización con FFmpeg", "Shaders WebGL", "Despliegue en Vercel"],
+          icono: "codigo",
+          nombre: "Frontend y despliegue",
+          frase: "Interfaces claras para que cualquiera use la herramienta.",
+          items: ["TypeScript", "React / Next.js", "HTML, CSS y JavaScript", "Tailwind CSS", "Shaders WebGL", "Diseño UX/UI (Figma)", "Git y GitHub", "Vercel"],
         },
         {
-          nombre: "Video e imagen",
-          items: ["4K, HDR y códecs (H.264, H.265, ProRes)", "Color grading (DaVinci Resolve)", "Edición (Premiere Pro)", "Motion graphics (After Effects)", "Animación 3D (Blender)", "Formatos 9:16 para Reels y Ads", "Iluminación y multicámara"],
+          icono: "video",
+          nombre: "Video, imagen y 3D",
+          frase: "Producción completa, a mano o automatizada por código.",
+          items: ["Automatización con FFmpeg", "OpenCV", "Edición (Premiere Pro)", "Motion graphics (After Effects)", "Color grading (DaVinci Resolve)", "Animación 3D (Blender)", "4K, HDR y códecs", "Iluminación y multicámara"],
         },
         {
-          nombre: "Audio y producto",
-          items: ["Audio profesional y mezcla (Audition)", "Producción de podcast", "Performance creative y hooks", "Storytelling", "Diseño UX/UI (Figma)", "Liderazgo de equipos creativos"],
+          icono: "equipo",
+          nombre: "Audio, producto y equipo",
+          frase: "Criterio creativo y de negocio para construir lo que sirve.",
+          items: ["Liderazgo de equipos creativos", "Performance creative y hooks", "Storytelling", "Audio y mezcla (Audition)", "Producción de podcast", "Inglés B2"],
         },
       ],
     },
@@ -332,7 +354,6 @@ export const CONTENIDO = {
     },
     proyectos: {
       titulo: "Projects",
-      vacio: "Coming soon: case studies with code, demos and results.",
       verDemo: "Demo",
       verCodigo: "Code",
       lista: [
@@ -559,22 +580,45 @@ export const CONTENIDO = {
     },
     habilidades: {
       titulo: "Skills",
+      usado: "Applied in",
+      principal: {
+        nombre: "Applied AI",
+        frase: "I connect language models to real data and tools, and measure whether they answer well.",
+        areas: [
+          { nombre: "Models and agents", items: ["LLM APIs (Claude, OpenAI)", "Local models (Ollama, Qwen)", "Tool-calling agents", "Prompt engineering", "Structured outputs (JSON Schema)"] },
+          { nombre: "RAG and search", items: ["Embeddings (bge-m3)", "Hybrid search", "pgvector", "Answers with sources"] },
+          { nombre: "Quality and safety", items: ["Evals", "Guardrails", "Number verification", "Human approval"] },
+          { nombre: "Voice, image and video", items: ["Transcription (Whisper)", "Segmentation (SAM, rembg)", "AI voice (ElevenLabs)", "Generative video (Kling, Veo, Higgsfield)"] },
+        ],
+        usos: [
+          { texto: "Riaño Intelligence", href: "#riano-intelligence" },
+          { texto: "Automated editing", href: "#edicion-automatizada" },
+        ],
+      },
       grupos: [
         {
-          nombre: "AI",
-          items: ["LLM APIs (Claude, OpenAI)", "Agents and RAG", "Prompt engineering", "Generative video (Kling, Veo, Higgsfield)", "AI voice (ElevenLabs)", "Transcription (Whisper)", "Image segmentation (SAM, rembg)"],
+          icono: "datos",
+          nombre: "Backend and data",
+          frase: "The foundation that makes AI reliable.",
+          items: ["Python", "FastAPI", "SQL and PostgreSQL", "pandas", "Demand forecasting", "PDF, XML and Excel parsing", "Testing with pytest"],
         },
         {
-          nombre: "Engineering",
-          items: ["Python", "TypeScript", "React / Next.js", "HTML, CSS and JavaScript", "Git and GitHub", "FFmpeg automation", "WebGL shaders", "Deploying on Vercel"],
+          icono: "codigo",
+          nombre: "Frontend and deployment",
+          frase: "Clear interfaces, so anyone can use the tool.",
+          items: ["TypeScript", "React / Next.js", "HTML, CSS and JavaScript", "Tailwind CSS", "WebGL shaders", "UX/UI design (Figma)", "Git and GitHub", "Vercel"],
         },
         {
-          nombre: "Video and image",
-          items: ["4K, HDR and codecs (H.264, H.265, ProRes)", "Color grading (DaVinci Resolve)", "Editing (Premiere Pro)", "Motion graphics (After Effects)", "3D animation (Blender)", "9:16 formats for Reels and Ads", "Lighting and multicam"],
+          icono: "video",
+          nombre: "Video, image and 3D",
+          frase: "Full production, by hand or automated with code.",
+          items: ["FFmpeg automation", "OpenCV", "Editing (Premiere Pro)", "Motion graphics (After Effects)", "Color grading (DaVinci Resolve)", "3D animation (Blender)", "4K, HDR and codecs", "Lighting and multicam"],
         },
         {
-          nombre: "Audio and product",
-          items: ["Pro audio and mixing (Audition)", "Podcast production", "Performance creative and hooks", "Storytelling", "UX/UI design (Figma)", "Leading creative teams"],
+          icono: "equipo",
+          nombre: "Audio, product and team",
+          frase: "Creative and business judgment to build what is useful.",
+          items: ["Leading creative teams", "Performance creative and hooks", "Storytelling", "Audio and mixing (Audition)", "Podcast production", "English B2"],
         },
       ],
     },

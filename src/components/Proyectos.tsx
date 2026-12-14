@@ -6,20 +6,16 @@ import CasoRiano from "./CasoRiano";
 import QueEs from "./QueEs";
 import type { Idioma, Textos } from "@/data/contenido";
 
-const TOTAL = 4; // los reales van a todo el ancho; los que faltan hasta 4 salen como "próximamente"
-
-// Los proyectos reales van primero, en tarjeta oscura y a todo el ancho.
-// Las tarjetas entran a escena alternando desde la izquierda y la derecha.
+// Cada proyecto va en tarjeta oscura y a todo el ancho.
 export default function Proyectos({ t, idioma }: { t: Textos; idioma: Idioma }) {
   const lista = t.proyectos.lista;
-  const vacios = Math.max(0, TOTAL - lista.length);
 
   return (
     <Seccion id="proyectos" titulo={t.proyectos.titulo}>
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-6">
         {lista.map((p) => (
-          <Revelar key={p.slug} sonar umbral={0.02} className="min-w-0 sm:col-span-2">
-            <article className="rounded-[var(--radio-tarjeta)] bg-black p-8 text-white sm:p-12">
+          <Revelar key={p.slug} sonar umbral={0.02} className="min-w-0">
+            <article id={p.slug} className="scroll-mt-28 rounded-[var(--radio-tarjeta)] bg-black p-8 text-white sm:p-12">
               {/* Primero qué es, sin rodeos; después la historia y la herramienta */}
               <h3 className="texto-tornasol font-display pb-1 text-3xl font-bold tracking-[-0.03em] sm:text-5xl sm:leading-[1.08]">{p.titulo}</h3>
               <QueEs t={p.que} />
@@ -61,17 +57,6 @@ export default function Proyectos({ t, idioma }: { t: Textos; idioma: Idioma }) 
               {p.slug === "edicion-automatizada" && <CasoCerebro t={t.caso} idioma={idioma} />}
               {p.slug === "riano-intelligence" && <CasoRiano t={t.riano} idioma={idioma} />}
             </article>
-          </Revelar>
-        ))}
-
-        {Array.from({ length: vacios }, (_, i) => i + lista.length + 1).map((n, i) => (
-          <Revelar key={n} retraso={(i % 2) * 0.12} desde={i % 2 ? "derecha" : "izquierda"} sonar={i % 2 === 0}>
-            <div className="group flex aspect-[4/3] flex-col justify-between rounded-[var(--radio-tarjeta)] bg-surface p-8 transition-transform duration-700 ease-out hover:-translate-y-1">
-              <span className="font-display text-6xl font-bold tracking-tighter text-black/10 transition-colors duration-700 group-hover:text-black/30">
-                0{n}
-              </span>
-              <p className="max-w-xs text-muted">{t.proyectos.vacio}</p>
-            </div>
           </Revelar>
         ))}
       </div>

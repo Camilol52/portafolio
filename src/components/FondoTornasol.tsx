@@ -28,7 +28,11 @@ uniform vec2 mouse;
 uniform float viveza; // 0 = normal; más = tornasol más visible
 uniform vec3 gotas[${MAX_GOTAS}]; // x, y, momento en que cayó (-1 = vacía)
 
-float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+// Azar por celda SOLO con enteros (permutación módulo 289): da exactamente el mismo valor en cualquier
+// tarjeta gráfica. El clásico fract(sin(...) * 43758.5) redondeaba distinto a cada lado de una celda y dibujaba una cuadrícula.
+float mod289(float x){ return x - floor((x + 0.5) / 289.0) * 289.0; }
+float permutar(float x){ return mod289((34.0 * x + 1.0) * x); }
+float hash(vec2 p){ return permutar(permutar(mod289(p.x)) + mod289(p.y)) / 289.0; }
 float noise(vec2 p){
   vec2 i = floor(p), f = fract(p);
   vec2 u = f * f * (3.0 - 2.0 * f);
